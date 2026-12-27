@@ -233,6 +233,7 @@ $string['duplicating'] = 'Duplicating…';
 $string['duplicated_ok'] = 'Course duplicated: {$a->name}. {$a->link}';
 $string['opencourse'] = 'Open the new course';
 $string['manageusers'] = 'Users and courses';
+$string['dedrecent'] = 'Students, most recent access first';
 $string['seemore'] = 'See more ({$a} more)';
 $string['seeless'] = 'See less';
 $string['defaulttitle'] = 'Campus dashboard';

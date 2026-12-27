@@ -10,6 +10,9 @@ class dashboard {
 
     const C = 'local_neuronadash';
 
+    /** Students shown in the dedication table before "See more". */
+    const DEDICATION_ROWS = 6;
+
     /** Inline SVG icons (trusted constants). */
     const ICONS = [
         'online' => '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
@@ -769,6 +772,16 @@ class dashboard {
 
         $top = array_values(array_slice(array_filter($rows, function($r) { return $r['seconds'] > 0; }), 0, 10));
 
+        // The table starts with the students seen most recently and keeps the rest behind "See more".
+        usort($rows, function($a, $b) {
+            return $b['lastseen'] <=> $a['lastseen'] ?: $b['seconds'] <=> $a['seconds'] ?: strcmp($a['fullname'], $b['fullname']);
+        });
+        foreach ($rows as $i => &$r) {
+            $r['extra'] = $i >= self::DEDICATION_ROWS;
+        }
+        unset($r);
+        $rest = max(0, count($rows) - self::DEDICATION_ROWS);
+
         $courseoptions = [];
         foreach ($this->courses as $c) {
             $courseoptions[] = ['id' => $c->id, 'name' => format_string($c->fullname), 'selected' => (int) $c->id === $courseid];
@@ -785,6 +798,8 @@ class dashboard {
             'periods' => $periods,
             'rows' => $rows,
             'hasrows' => !empty($rows),
+            'morerows' => $rest > 0,
+            'rest' => $rest,
             'top' => $top,
             'hastop' => !empty($top),
             'total' => self::duration($total),
@@ -829,6 +844,7 @@ class dashboard {
                 'sessions' => $d['sessions'],
                 'average' => $d['sessions'] ? self::duration(intdiv($d['total'], $d['sessions'])) : '-',
                 'lastaccess' => $la ? self::ago($la) : get_string('never'),
+                'lastseen' => $la,
                 'inactive' => !$d['total'],
             ];
         }

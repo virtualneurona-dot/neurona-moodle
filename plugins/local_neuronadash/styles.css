@@ -438,6 +438,8 @@ a.nvd__kpi:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(30,
 .nvd__morebtn:focus-visible { outline: 3px solid var(--nvd-acc); outline-offset: 2px; }
 .nvd__morebtn[aria-expanded="true"] .nvd__more-open { display: none; }
 .nvd__morebtn[aria-expanded="true"] .nvd__more-close { display: inline; }
+.nvd__morebtn.is-shown { display: block; }
+.nvd__table--ded:not(.is-open) .is-extra { display: none; }
 .nvd__rest { display: none; }
 @container nvdc (max-width: 535.98px) {
     .nvd__courses:not(.is-open) > :nth-child(n+5) { display: none; }

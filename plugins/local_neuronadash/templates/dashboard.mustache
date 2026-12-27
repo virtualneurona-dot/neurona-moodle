@@ -174,8 +174,9 @@
                 </ol>
                 {{/hastop}}
                 {{#hasrows}}
+                <h5 class="nvd__subhead">{{#str}}dedrecent, local_neuronadash{{/str}}</h5>
                 <div class="nvd__table-wrap">
-                    <table class="nvd__table nvd__table--ded">
+                    <table class="nvd__table nvd__table--ded" id="nvd-ded-rows">
                         <thead><tr>
                             <th scope="col">{{#str}}student, local_neuronadash{{/str}}</th>
                             <th scope="col">{{#str}}timespent, local_neuronadash{{/str}}</th>
@@ -185,7 +186,7 @@
                         </tr></thead>
                         <tbody>
                         {{#rows}}
-                        <tr class="{{#inactive}}is-inactive{{/inactive}}">
+                        <tr class="{{#inactive}}is-inactive{{/inactive}}{{#extra}} is-extra{{/extra}}">
                             <td><span class="nvd__usercell"><img src="{{picture}}" alt="" class="nvd__mini" loading="lazy"><a href="{{profileurl}}">{{fullname}}</a></span></td>
                             <td><span class="nvd__strong">{{time}}</span><span class="nvd__bar" aria-hidden="true"><span style="width: {{bar}}%"></span></span></td>
                             <td>{{sessions}}</td>
@@ -196,6 +197,7 @@
                         </tbody>
                     </table>
                 </div>
+                {{#morerows}}<button type="button" class="nvd__morebtn is-shown" id="nvd-ded-more" aria-expanded="false" aria-controls="nvd-ded-rows"><span class="nvd__more-open">{{#str}}seemore, local_neuronadash, {{rest}}{{/str}}</span><span class="nvd__more-close">{{#str}}seeless, local_neuronadash{{/str}}</span></button>{{/morerows}}
                 {{/hasrows}}
                 {{^hasrows}}<p class="nvd__empty">{{#str}}nostudents, local_neuronadash{{/str}}</p>{{/hasrows}}
                 {{/dedication}}
@@ -236,17 +238,18 @@
 {{/site}}
 {{#js}}
 (function() {
-    var more = document.getElementById('nvd-courses-more');
-    if (more) {
+    [['nvd-courses-more', 'nvd-courses'], ['nvd-ded-more', 'nvd-ded-rows']].forEach(function(pair) {
+        var more = document.getElementById(pair[0]);
+        if (!more) { return; }
         more.addEventListener('click', function() {
             var open = more.getAttribute('aria-expanded') !== 'true';
             more.setAttribute('aria-expanded', open ? 'true' : 'false');
-            document.getElementById('nvd-courses').classList.toggle('is-open', open);
+            document.getElementById(pair[1]).classList.toggle('is-open', open);
             if (!open) {
                 more.scrollIntoView({block: 'center'});
             }
         });
-    }
+    });
 })();
 {{/js}}
 {{#js}}
