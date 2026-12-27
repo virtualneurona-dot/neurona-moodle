@@ -280,7 +280,11 @@ function update(array $config, bool $dry): void {
     curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 60, CURLOPT_FOLLOWLOCATION => true, CURLOPT_USERAGENT => 'neurona-actualizar']);
     curl_exec($curl);
     $status = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-    say($status >= 500 ? "ATENCION: el sitio responde con error $status. Copia previa: $backup" : "Listo. El sitio responde ($status).");
+    if ($status === 0) {
+        say('Listo. No se pudo comprobar la pagina desde el servidor; abre el sitio para confirmarlo.');
+    } else {
+        say($status >= 500 ? "ATENCION: el sitio responde con error $status. Copia previa: $backup" : "Listo. El sitio responde ($status).");
+    }
 }
 
 $status = 0;
