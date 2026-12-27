@@ -29,10 +29,10 @@ La copia es de los archivos de los plugins, no de la base de datos. Mantén las 
 
 1. En el Administrador de archivos crea `/home/USUARIO/neurona`, **fuera** de `public_html`.
 2. Sube `actualizar.php` y `config.ejemplo.ini`, y renombra este último a `config.ini`.
-3. En `config.ini` completa `repositorio`, `canal` y `moodle`. Para que instale los plugins por primera vez, pon `instalar_faltantes = yes`.
+3. En `config.ini` completa `repositorio`, `canal` y `moodle` (la carpeta donde está el `config.php` de Moodle; en el campus es la raíz de la cuenta). Para que instale los plugins por primera vez, pon `instalar_faltantes = yes`.
 4. En **Trabajos de cron** agrega (ajusta la versión de PHP a la del sitio):
 
-       /opt/cpanel/ea-php82/root/usr/bin/php /home/USUARIO/neurona/actualizar.php
+       /usr/local/bin/ea-php82 /home/USUARIO/neurona/actualizar.php
 
    Campus: cada hora (`17 * * * *`). Clientes: cada noche (`23 3 * * *`).
 

@@ -183,6 +183,9 @@ function update(array $config, bool $dry): void {
     }
     foreach ($todo as $component => $plugin) {
         say(($dry ? 'Se actualizaria ' : 'Actualizando ') . "$component: {$site['plugins'][$component]['bd']} -> {$plugin['version']} ({$plugin['release']})");
+        if ($dry) {
+            say('  en ' . (realpath($site['plugins'][$component]['carpeta']) ?: $site['plugins'][$component]['carpeta']));
+        }
     }
     if ($dry) {
         return;
