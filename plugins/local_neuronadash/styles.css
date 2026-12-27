@@ -556,3 +556,10 @@ body.nvd-page .nvd { margin-top: 16px; margin-bottom: 16px; }
 :is([data-bs-theme="dark"], .moove-darkmode, .theme-dark, .dark-mode, .darkmode) .nvd__madeby img { padding: 4px 6px; border-radius: 8px; background: #fff; }
 .nvd__filters--bar input[type=search] { min-width: min(300px, 100%); }
 .nvd__who > .nvd__pill { display: inline-block; width: fit-content; margin-top: 3px; }
+
+/* Required ID number switch, under the list of users */
+.nvd__idcard { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.nvd__idcard > div { flex: 1 1 320px; min-width: 0; }
+.nvd__idcard h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; }
+.nvd__idcard p { margin: 0; }
+.nvd__pill--off { color: var(--nvd-mt, #5a6472); background: var(--nvd-hover, #f1f2f5); }

@@ -33,7 +33,7 @@ if ($hassiteconfig) {
     $settings->add(new admin_setting_heading("$c/h_sections", get_string('h_sections', $c), ''));
     $check('menulink');
     $check('enablemanage');
-    $check('requireid');
+    $check('requireid', 0);
     $check('enableattendance');
     $check('enablecalendar');
     $check('enablededication');

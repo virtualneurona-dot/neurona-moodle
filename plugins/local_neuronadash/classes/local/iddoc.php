@@ -53,12 +53,33 @@ class iddoc {
         return $value;
     }
 
+    /** Whether the site asks for the document at login. Off until somebody turns it on. */
+    public static function required(): bool {
+        return (bool) get_config(self::C, 'requireid');
+    }
+
+    /** Turns the request on or off and leaves a trace in Moodle's configuration changes report. */
+    public static function set_required(bool $on): void {
+        $old = self::required();
+        if ($old !== $on) {
+            set_config('requireid', (int) $on, self::C);
+            add_to_config_log('requireid', (string) (int) $old, (string) (int) $on, self::C);
+        }
+    }
+
+    /** Active accounts that would be asked for the document (site administrators are not). */
+    public static function missing(): int {
+        global $CFG, $DB;
+        [$sql, $params] = $DB->get_in_or_equal(array_map('intval', explode(',', $CFG->siteadmins . ',' . $CFG->siteguest)), SQL_PARAMS_NAMED, 'a', false);
+        return $DB->count_records_select('user', "deleted = 0 AND suspended = 0 AND confirmed = 1 AND idnumber = '' AND id $sql", $params);
+    }
+
     /**
      * Whether the current user must be asked for the document now.
      */
     public static function pending(): bool {
         global $USER;
-        return brand::enabled('requireid') && isloggedin() && !isguestuser() && !is_siteadmin()
+        return self::required() && isloggedin() && !isguestuser() && !is_siteadmin()
             && !\core\session\manager::is_loggedinas() && trim((string) ($USER->idnumber ?? '')) === '';
     }
 

@@ -71,6 +71,11 @@ if (data_submitted() && confirm_sesskey()) {
             $short = manager::set_suspended($suspend ?: $reactivate, (bool) $suspend);
             redirect($listurl, get_string($suspend ? 'suspended_ok' : 'reactivated_ok', 'local_neuronadash', $short), null,
                 \core\output\notification::NOTIFY_SUCCESS);
+        } else if ($act === 'requireid') {
+            $on = (bool) required_param('on', PARAM_BOOL);
+            \local_neuronadash\local\iddoc::set_required($on);
+            redirect($listurl, get_string($on ? 'requireid_on' : 'requireid_off', 'local_neuronadash'), null,
+                \core\output\notification::NOTIFY_SUCCESS);
         } else if ($act === 'duplicate') {
             $dup = [
                 'sourceid' => required_param('sourceid', PARAM_INT), 'fullname' => required_param('fullname', PARAM_TEXT),
@@ -121,6 +126,7 @@ $data = [
     'haserror' => $err !== '',
     'error' => $err,
     'create' => $tab === 'create', 'enrol' => $tab === 'enrol', 'duplicate' => $tab === 'duplicate',
+    'idrequired' => \local_neuronadash\local\iddoc::required(),
     'v' => $val, 'docother' => $val['doctype'] === 'other',
     'forcechange' => !empty($val['forcechange']), 'sendmail' => !empty($val['sendmail']),
     'createcourses' => $copts((int) $val['courseid'], true, get_string('dontenrol', 'local_neuronadash')),
@@ -134,6 +140,7 @@ if ($tab === 'enrol') {
         'filtercourses' => $copts($fcourse, true, get_string('allcourses', 'local_neuronadash')),
         'targetcourses' => $copts(0, false),
         'fcourse' => $fcourse, 'page' => $page,
+        'idmissing' => \local_neuronadash\local\iddoc::missing(),
         'users' => $rows, 'hasusers' => !empty($rows), 'total' => $total,
         'paging' => $OUTPUT->paging_bar($total, $page, $perpage, new moodle_url($url, ['q' => $q, 'fcourse' => $fcourse]), 'page'),
     ];

@@ -38,7 +38,7 @@
                 <label><span>{{#str}}doctype, local_neuronadash{{/str}}</span>
                     <select name="doctype"><option value="cedula">{{#str}}doctype_cedula, local_neuronadash{{/str}}</option><option value="other" {{#docother}}selected{{/docother}}>{{#str}}doctype_other, local_neuronadash{{/str}}</option></select></label>
                 <label><span>{{#str}}docnumber, local_neuronadash{{/str}} <em>({{#str}}optional, local_neuronadash{{/str}})</em></span>
-                    <input type="text" name="idnumber" value="{{v.idnumber}}" autocomplete="off" maxlength="25" placeholder="{{#str}}docnumber_ph, local_neuronadash{{/str}}"></label>
+                    <input type="text" name="idnumber" value="{{v.idnumber}}" autocomplete="off" maxlength="25" {{#idrequired}}placeholder="{{#str}}docnumber_ph, local_neuronadash{{/str}}"{{/idrequired}}></label>
                 <label><span>{{#str}}enrolincourse, local_neuronadash{{/str}}</span>
                     <select name="courseid">{{#createcourses}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/createcourses}}</select></label>
                 <label><span>{{#str}}role{{/str}}</span>
@@ -134,6 +134,19 @@
             <input type="hidden" name="page" value="{{page}}">
         </form>
         <div class="nvd__paging">{{{paging}}}</div>
+    </article>
+    <article class="nvd__card nvd__idcard">
+        <div>
+            <h4>{{#str}}requireid, local_neuronadash{{/str}} <span class="nvd__pill {{#idrequired}}nvd__pill--ok{{/idrequired}}{{^idrequired}}nvd__pill--off{{/idrequired}}">{{#idrequired}}{{#str}}status_on, local_neuronadash{{/str}}{{/idrequired}}{{^idrequired}}{{#str}}status_off, local_neuronadash{{/str}}{{/idrequired}}</span></h4>
+            <p class="nvd__muted">{{#str}}requireid_card, local_neuronadash, {{idmissing}}{{/str}}</p>
+        </div>
+        <form method="post" action="{{action}}" {{^idrequired}}onsubmit="return confirm(this.dataset.ask)" data-ask="{{#str}}requireid_confirm, local_neuronadash, {{idmissing}}{{/str}}"{{/idrequired}}>
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="act" value="requireid">
+            <input type="hidden" name="tab" value="enrol">
+            <input type="hidden" name="on" value="{{#idrequired}}0{{/idrequired}}{{^idrequired}}1{{/idrequired}}">
+            <button type="submit" class="nvd__btn {{#idrequired}}nvd__btn--ghost{{/idrequired}}">{{#idrequired}}{{#str}}turnoff, local_neuronadash{{/str}}{{/idrequired}}{{^idrequired}}{{#str}}turnon, local_neuronadash{{/str}}{{/idrequired}}</button>
+        </form>
     </article>
     {{/enrol}}
 
