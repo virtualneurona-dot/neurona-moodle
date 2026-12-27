@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T05:56:13Z",
+  "actualizado": "2026-12-27T18:36:01Z",
   "plugins": {
     "block_neuronadash": {
       "version": 2026122701,
@@ -22,12 +22,12 @@
       "sha256": "9c33d09ba9b0eeb25c4fd06a0f47b2554b11d1f8ccc335f7fc6ea4e95fde288b"
     },
     "local_neuronadash": {
-      "version": 2026122703,
-      "release": "1.2.2",
+      "version": 2026122704,
+      "release": "1.2.3",
       "requiere": 2024100700,
       "dependencias": {},
-      "archivo": "paquetes/local_neuronadash-2026122703.zip",
-      "sha256": "31bfa7fce9329133264be61e3d76e725409a06f88177dd29630c7df3ebc7d66a"
+      "archivo": "paquetes/local_neuronadash-2026122704.zip",
+      "sha256": "1c2b0b4b8dc809de5c971beb3f60a64357ae4d5595cd0de6102f4eb2ebc7253a"
     }
   }
 }
