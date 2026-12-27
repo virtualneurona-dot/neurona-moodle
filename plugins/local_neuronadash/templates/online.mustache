@@ -1,0 +1,26 @@
+{{!
+    @template local_neuronadash/online
+
+    List of connected users (initial render and auto-refresh).
+}}
+{{#hasusers}}
+<ul class="nvd__people">
+    {{#users}}
+    <li class="nvd__person">
+        <span class="nvd__avatar"><img src="{{picture}}" alt="" loading="lazy"><span class="nvd__live" aria-hidden="true"></span></span>
+        <span class="nvd__who">
+            <span class="nvd__nameline"><a href="{{profileurl}}" class="nvd__name">{{fullname}}</a>{{#isme}}<span class="nvd__me">{{#str}}you, local_neuronadash{{/str}}</span>{{/isme}}</span>
+            <span class="nvd__meta">
+                {{ago}}
+                {{#hasip}} · <a href="{{iplookupurl}}" class="nvd__ip">{{ip}}</a>{{/hasip}}
+                {{#haslocation}} · <span class="nvd__loc"><span aria-hidden="true">📍</span> {{location}}</span>{{/haslocation}}
+            </span>
+        </span>
+    </li>
+    {{/users}}
+</ul>
+{{#hasmore}}<p class="nvd__muted">{{#str}}andmore, local_neuronadash, {{more}}{{/str}}</p>{{/hasmore}}
+{{/hasusers}}
+{{^hasusers}}
+<p class="nvd__empty">{{#str}}nobodyonline, local_neuronadash{{/str}}</p>
+{{/hasusers}}

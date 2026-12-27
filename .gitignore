@@ -1,0 +1,8 @@
+config.ini
+registro.log
+PAUSA
+.bloqueo
+.ultimo-error
+copias/
+temporal/
+__pycache__/

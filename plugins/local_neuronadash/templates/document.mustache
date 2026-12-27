@@ -1,0 +1,21 @@
+{{!
+    @template local_neuronadash/document
+
+    Identity document form shown after the first login.
+}}
+<div class="nvd nvd--doc" style="{{style}}">
+    <h2 class="nvd__doc-title">{{#str}}doc_title, local_neuronadash{{/str}}</h2>
+    <p>{{#str}}doc_intro, local_neuronadash, {{firstname}}{{/str}}</p>
+    {{#haserror}}<div class="nvd__alert" role="alert" id="nvd-doc-error">{{error}}</div>{{/haserror}}
+    <form method="post" action="{{action}}" class="nvd__form">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <div class="nvd__formgrid">
+            <label><span>{{#str}}doctype, local_neuronadash{{/str}}</span>
+                <select name="doctype"><option value="cedula">{{#str}}doctype_cedula, local_neuronadash{{/str}}</option><option value="other" {{#other}}selected{{/other}}>{{#str}}doctype_other, local_neuronadash{{/str}}</option></select></label>
+            <label><span>{{#str}}docnumber, local_neuronadash{{/str}}</span>
+                <input type="text" name="docnumber" value="{{value}}" required maxlength="25" autocomplete="off" {{#haserror}}aria-invalid="true" aria-describedby="nvd-doc-error"{{/haserror}}></label>
+        </div>
+        <button type="submit" class="nvd__btn">{{#str}}doc_save, local_neuronadash{{/str}}</button>
+    </form>
+    <p class="nvd__doc-out"><a href="{{logouturl}}">{{#str}}logout{{/str}}</a></p>
+</div>

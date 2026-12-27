@@ -1,0 +1,18 @@
+{{!
+    @template local_neuronacert/mine
+}}
+<div class="nvd nvc" style="{{style}}">
+    {{#credittop}}{{> local_neuronadash/credit}}{{/credittop}}
+    <header class="nvd__hero nvd__hero--user"><div>
+        <p class="nvd__hero-kicker">{{sitename}}</p>
+        <h2 class="nvd__hero-title">{{title}}</h2>
+        <p class="nvd__hero-date nvd__hero-date--plain">{{fullname}}</p>
+    </div></header>
+    {{#hasitems}}<div class="nvc__mine">{{#items}}<article class="nvd__card">
+        <span class="nvd__pill {{#official}}nvd__pill--warn{{/official}}{{^official}}nvd__pill--ok{{/official}}">{{kind}}</span>
+        <h4>{{course}}</h4><p class="nvd__muted">{{#hashours}}{{hours}} {{#str}}hours_lc, local_neuronacert{{/str}} · {{/hashours}}{{date}}<br>{{code}}</p>
+        <p class="nvd__actions-cell"><a class="nvd__btn" href="{{download}}">{{#str}}download, local_neuronacert{{/str}}</a><a class="nvd__btn nvd__btn--ghost" href="{{url}}" target="_blank">{{#str}}see, local_neuronacert{{/str}}</a>{{#canverify}}<a href="{{verify}}">{{#str}}verify_short, local_neuronacert{{/str}}</a>{{/canverify}}</p>
+    </article>{{/items}}</div>{{/hasitems}}
+    {{^hasitems}}<p class="nvd__empty">{{#str}}nocertificates, local_neuronacert{{/str}}</p>{{/hasitems}}
+    {{#creditbottom}}{{> local_neuronadash/credit}}{{/creditbottom}}
+</div>

@@ -1,0 +1,318 @@
+{{!
+    @template local_neuronadash/dashboard
+
+    Neurona dashboard page.
+}}
+<div class="nvd" id="nvd" style="{{style}}">
+    {{#credittop}}{{> local_neuronadash/credit}}{{/credittop}}
+    <header class="nvd__hero">
+        <div class="nvd__hero-id">{{#haslogo}}<span class="nvd__sitelogo"><img src="{{sitelogo}}" alt=""></span>{{/haslogo}}<div>
+            <p class="nvd__hero-kicker">{{sitename}}</p>
+            <h2 class="nvd__hero-title" role="heading" aria-level="1">{{greeting}}</h2>
+            <p class="nvd__hero-date">{{today}}</p>
+        </div></div>
+        {{#hastabs}}<nav class="nvd__jump" aria-label="{{#str}}pages, local_neuronadash{{/str}}">
+            {{#canmanage}}<a href="{{manageurl}}" class="nvd__jump-manage">{{#str}}manage, local_neuronadash{{/str}}</a>{{/canmanage}}
+            {{#certificates}}<a href="{{url}}">{{name}}</a>{{/certificates}}
+        </nav>{{/hastabs}}
+    </header>
+
+    {{#teach}}
+    <section class="nvd__section" id="nvd-teach" aria-labelledby="nvd-teach-h">
+        <h3 class="nvd__section-title" id="nvd-teach-h"><span class="nvd__dot nvd__dot--sun"></span>{{#str}}section_teach, local_neuronadash{{/str}}</h3>
+
+        <div class="nvd__kpis">
+            {{#kpis}}
+            <div class="nvd__kpi nvd__tone--{{tone}}">
+                <span class="nvd__kpi-icon">{{{icon}}}</span>
+                <span class="nvd__kpi-body">
+                    <span class="nvd__kpi-value">{{value}}</span>
+                    <span class="nvd__kpi-label">{{label}}</span>
+                </span>
+            </div>
+            {{/kpis}}
+        </div>
+
+        <div class="nvd__coursebox">
+        <div class="nvd__courses" id="nvd-courses">
+            {{#courses}}
+            <article class="nvd__course{{#hidden}} is-hidden{{/hidden}}">
+                <a class="nvd__course-name" href="{{url}}">{{name}}</a>
+                <span class="nvd__sub">{{shortname}}{{#hidden}} · {{#str}}hiddenfromstudents{{/str}}{{/hidden}}</span>
+                <dl class="nvd__course-stats">
+                    <div><dt>{{#str}}students, local_neuronadash{{/str}}</dt><dd><a href="{{participantsurl}}">{{students}}</a></dd></div>
+                    <div><dt>{{#str}}tograde, local_neuronadash{{/str}}</dt><dd class="{{#haspending}}is-alert{{/haspending}}">{{pending}}</dd></div>
+                    {{#attendanceavailable}}<div><dt>{{#str}}attendance, local_neuronadash{{/str}}</dt><dd>{{#hasrate}}<span class="nvd__rate nvd__rate--{{ratetone}}">{{rate}}%</span>{{/hasrate}}{{^hasrate}}—{{/hasrate}}</dd></div>{{/attendanceavailable}}
+                </dl>
+                {{#hasrate}}<span class="nvd__meter" aria-hidden="true"><span class="nvd__meter-fill nvd__rate--{{ratetone}}" style="width: {{rate}}%"></span></span>{{/hasrate}}
+                <span class="nvd__pills">
+                {{#hasuntaken}}<span class="nvd__pill nvd__pill--bad">{{#str}}untakencount, local_neuronadash, {{untaken}}{{/str}}</span>{{/hasuntaken}}
+                {{#hasinactive}}<a class="nvd__pill nvd__pill--warn" href="{{participantsurl}}">{{#str}}inactivecount, local_neuronadash, {{inactive}}{{/str}}</a>{{/hasinactive}}
+                </span>
+            </article>
+            {{/courses}}
+        </div>
+        {{#hasmorecourses}}
+        <button type="button" class="nvd__morebtn" id="nvd-courses-more" aria-expanded="false" aria-controls="nvd-courses">
+            <span class="nvd__more-open">{{#morecourses}}<span class="nvd__rest nvd__rest--{{cols}}">{{#str}}seemore, local_neuronadash, {{rest}}{{/str}}</span>{{/morecourses}}</span><span class="nvd__more-close">{{#str}}seeless, local_neuronadash{{/str}}</span>
+        </button>
+        {{/hasmorecourses}}
+        </div>
+
+        <div class="nvd__grid nvd__grid--2">
+            <article class="nvd__card" id="nvd-grading">
+                <header class="nvd__card-head">
+                    <h4>{{#str}}gradingqueue, local_neuronadash{{/str}}</h4>
+                    <span class="nvd__muted">{{#str}}gradingqueue_hint, local_neuronadash{{/str}}</span>
+                </header>
+                {{#hasgrading}}
+                <ul class="nvd__list">
+                    {{#grading}}{{> local_neuronadash/grading_item}}{{/grading}}
+                </ul>
+                {{#hasmoregrading}}
+                <details class="nvd__more">
+                    <summary><span class="nvd__more-open">{{#str}}seemore, local_neuronadash, {{moregradingcount}}{{/str}}</span><span class="nvd__more-close">{{#str}}seeless, local_neuronadash{{/str}}</span></summary>
+                    <ul class="nvd__list">
+                        {{#moregrading}}{{> local_neuronadash/grading_item}}{{/moregrading}}
+                    </ul>
+                </details>
+                {{/hasmoregrading}}
+                {{/hasgrading}}
+                {{^hasgrading}}<p class="nvd__empty nvd__empty--ok">{{#str}}nothingtograde, local_neuronadash{{/str}}</p>{{/hasgrading}}
+            </article>
+
+            {{#attendanceavailable}}<article class="nvd__card" id="nvd-attendance">
+                <header class="nvd__card-head">
+                    <h4>{{#str}}attendancecontrol, local_neuronadash{{/str}}</h4>
+                </header>
+                <h5 class="nvd__subhead">{{#str}}untaken, local_neuronadash{{/str}}</h5>
+                {{#hasuntaken}}
+                <ul class="nvd__list">
+                    {{#untaken}}
+                    <li class="nvd__session">
+                        <span class="nvd__date nvd__date--alert"><span>{{day}}</span><small>{{month}}</small></span>
+                        <span class="nvd__task-body"><span class="nvd__strong">{{course}} · {{time}}</span><span class="nvd__sub">{{name}}{{#description}} · {{description}}{{/description}}</span></span>
+                        <a class="nvd__btn" href="{{url}}">{{#str}}take, local_neuronadash{{/str}}</a>
+                    </li>
+                    {{/untaken}}
+                </ul>
+                {{/hasuntaken}}
+                {{^hasuntaken}}<p class="nvd__empty nvd__empty--ok">{{#str}}alltaken, local_neuronadash{{/str}}</p>{{/hasuntaken}}
+                <h5 class="nvd__subhead">{{#str}}nextsessions, local_neuronadash{{/str}}</h5>
+                {{#hasupcoming}}
+                <ul class="nvd__list">
+                    {{#upcoming}}
+                    <li class="nvd__session">
+                        <span class="nvd__date"><span>{{day}}</span><small>{{month}}</small></span>
+                        <span class="nvd__task-body"><span class="nvd__strong">{{course}} · {{time}}</span><span class="nvd__sub">{{name}}</span></span>
+                        <a class="nvd__btn nvd__btn--ghost" href="{{url}}">{{#str}}view{{/str}}</a>
+                    </li>
+                    {{/upcoming}}
+                </ul>
+                {{/hasupcoming}}
+                {{^hasupcoming}}<p class="nvd__empty">{{#str}}noupcoming, local_neuronadash{{/str}}</p>{{/hasupcoming}}
+            </article>{{/attendanceavailable}}
+        </div>
+
+    </section>
+    {{/teach}}
+
+    {{#site}}{{> local_neuronadash/site}}{{/site}}
+
+    {{#teach}}
+    <section class="nvd__section">
+        <div class="nvd__grid nvd__grid--cal">
+            {{#showcalendar}}<article class="nvd__card" id="nvd-calendar">
+                {{#calendar}}
+                <header class="nvd__card-head nvd__card-head--row">
+                    <a class="nvd__iconbtn" href="{{prevurl}}" aria-label="{{#str}}prevmonth, local_neuronadash{{/str}}">‹</a>
+                    <h4 class="nvd__month">{{monthlabel}}</h4>
+                    <a class="nvd__iconbtn" href="{{nexturl}}" aria-label="{{#str}}nextmonth, local_neuronadash{{/str}}">›</a>
+                </header>
+                <table class="nvd__cal">
+                    <thead><tr>{{#weekdays}}<th scope="col">{{label}}</th>{{/weekdays}}</tr></thead>
+                    <tbody>
+                        {{#weeks}}<tr>{{#days}}<td>{{^empty}}<a href="{{url}}" class="nvd__day{{#today}} is-today{{/today}}{{#hasevents}} has-events{{/hasevents}}" {{#hasevents}}title="{{title}}"{{/hasevents}}>{{day}}{{#hasevents}}<span class="nvd__evdot" aria-label="{{count}}"></span>{{/hasevents}}</a>{{/empty}}</td>{{/days}}</tr>{{/weeks}}
+                    </tbody>
+                </table>
+                <h5 class="nvd__subhead">{{#str}}upcomingevents, local_neuronadash{{/str}}</h5>
+                {{#hasupcoming}}
+                <ul class="nvd__list nvd__list--compact">
+                    {{#upcoming}}<li class="nvd__event"><span class="nvd__date nvd__date--sm"><span>{{day}}</span><small>{{month}}</small></span><span class="nvd__task-body"><span class="nvd__strong">{{name}}</span><span class="nvd__sub">{{when}}</span></span></li>{{/upcoming}}
+                </ul>
+                {{/hasupcoming}}
+                {{^hasupcoming}}<p class="nvd__empty">{{#str}}noevents, local_neuronadash{{/str}}</p>{{/hasupcoming}}
+                <p class="nvd__cardfoot"><a href="{{fullurl}}">{{#str}}fullcalendar, local_neuronadash{{/str}} ›</a></p>
+                {{/calendar}}
+            </article>{{/showcalendar}}
+
+            {{#showdedication}}<article class="nvd__card" id="nvd-dedication">
+                {{#dedication}}
+                <header class="nvd__card-head">
+                    <h4>{{#str}}dedication, local_neuronadash{{/str}}</h4>
+                    <span class="nvd__muted">{{gaplabel}}</span>
+                </header>
+                <form class="nvd__filters" method="get" action="{{formurl}}#nvd-dedication">
+                    <label><span>{{#str}}course{{/str}}</span>
+                        <select name="course" onchange="this.form.submit()">{{#courseoptions}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/courseoptions}}</select>
+                    </label>
+                    <label><span>{{#str}}period, local_neuronadash{{/str}}</span>
+                        <select name="period" onchange="this.form.submit()">{{#periods}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/periods}}</select>
+                    </label>
+                    <noscript><button type="submit" class="nvd__btn">{{#str}}go{{/str}}</button></noscript>
+                    <a class="nvd__btn nvd__btn--ghost" href="{{csvurl}}">⬇ CSV</a>
+                </form>
+                <div class="nvd__minikpis">
+                    <div><span class="nvd__strong">{{total}}</span><span class="nvd__sub">{{#str}}totaltime, local_neuronadash{{/str}}</span></div>
+                    <div><span class="nvd__strong">{{average}}</span><span class="nvd__sub">{{#str}}avgperstudent, local_neuronadash{{/str}}</span></div>
+                    <div><span class="nvd__strong">{{activestudents}} / {{students}}</span><span class="nvd__sub">{{#str}}activestudents, local_neuronadash{{/str}}</span></div>
+                </div>
+                {{#hastop}}
+                <h5 class="nvd__subhead">{{#str}}top10, local_neuronadash{{/str}}</h5>
+                <ol class="nvd__hbars">
+                    {{#top}}<li><span class="nvd__hbar-name">{{fullname}}</span><span class="nvd__hbar-track"><span class="nvd__hbar-fill" style="width: {{bar}}%"></span></span><span class="nvd__hbar-val">{{time}}</span></li>{{/top}}
+                </ol>
+                {{/hastop}}
+                {{#hasrows}}
+                <div class="nvd__table-wrap">
+                    <table class="nvd__table nvd__table--ded">
+                        <thead><tr>
+                            <th scope="col">{{#str}}student, local_neuronadash{{/str}}</th>
+                            <th scope="col">{{#str}}timespent, local_neuronadash{{/str}}</th>
+                            <th scope="col">{{#str}}sessions, local_neuronadash{{/str}}</th>
+                            <th scope="col">{{#str}}avgsession, local_neuronadash{{/str}}</th>
+                            <th scope="col">{{#str}}lastaccess, local_neuronadash{{/str}}</th>
+                        </tr></thead>
+                        <tbody>
+                        {{#rows}}
+                        <tr class="{{#inactive}}is-inactive{{/inactive}}">
+                            <td><span class="nvd__usercell"><img src="{{picture}}" alt="" class="nvd__mini" loading="lazy"><a href="{{profileurl}}">{{fullname}}</a></span></td>
+                            <td><span class="nvd__strong">{{time}}</span><span class="nvd__bar" aria-hidden="true"><span style="width: {{bar}}%"></span></span></td>
+                            <td>{{sessions}}</td>
+                            <td>{{average}}</td>
+                            <td>{{lastaccess}}</td>
+                        </tr>
+                        {{/rows}}
+                        </tbody>
+                    </table>
+                </div>
+                {{/hasrows}}
+                {{^hasrows}}<p class="nvd__empty">{{#str}}nostudents, local_neuronadash{{/str}}</p>{{/hasrows}}
+                {{/dedication}}
+            </article>{{/showdedication}}
+        </div>
+    </section>
+    {{/teach}}
+    {{#creditbottom}}{{> local_neuronadash/credit}}{{/creditbottom}}
+</div>
+{{! Outside .nvd on purpose: a container-query box would trap position: fixed. }}
+<nav class="nvd-float" id="nvd-float" style="{{style}}" aria-label="{{#str}}sections, local_neuronadash{{/str}}">
+    <button type="button" class="nvd-float__btn" aria-expanded="false" aria-controls="nvd-float-list"><span class="nvd-float__bars" aria-hidden="true"></span>{{#str}}goto, local_neuronadash{{/str}}</button>
+    <div class="nvd-float__panel" id="nvd-float-list">
+        <span class="nvd-float__title">{{#str}}goto, local_neuronadash{{/str}}</span>
+        {{#sections}}<a href="#{{id}}">{{name}}</a>
+        {{/sections}}
+    </div>
+</nav>
+{{#site}}
+{{#js}}
+(function() {
+    var card = document.getElementById('nvd-online');
+    if (!card || !window.fetch) { return; }
+    var url = card.getAttribute('data-url');
+    var count = card.querySelector('[data-role="count"]');
+    var list = card.querySelector('[data-role="list"]');
+    function refresh() {
+        if (document.hidden) { return; }
+        fetch(url, {credentials: 'same-origin'}).then(function(r) { return r.ok ? r.json() : null; }).then(function(data) {
+            if (!data || typeof data.html !== 'string') { return; }
+            list.innerHTML = data.html;
+            count.textContent = data.count;
+        }).catch(function() {});
+    }
+    window.setInterval(refresh, {{refreshseconds}}000);
+})();
+{{/js}}
+{{/site}}
+{{#js}}
+(function() {
+    var more = document.getElementById('nvd-courses-more');
+    if (more) {
+        more.addEventListener('click', function() {
+            var open = more.getAttribute('aria-expanded') !== 'true';
+            more.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.getElementById('nvd-courses').classList.toggle('is-open', open);
+            if (!open) {
+                more.scrollIntoView({block: 'center'});
+            }
+        });
+    }
+})();
+{{/js}}
+{{#js}}
+(function() {
+    var nav = document.getElementById('nvd-float'), box = document.getElementById('nvd');
+    if (!nav || !box) { return; }
+    var btn = nav.querySelector('button');
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function toggle(open) {
+        nav.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    // Always open when it fits in the empty margin; otherwise a small button that opens it.
+    function place() {
+        var gap = box.getBoundingClientRect().left;
+        var busy = Array.prototype.some.call(document.querySelectorAll('.block-region, [data-region="blocks-column"], .drawer-left.show'), function(e) {
+            var r = e.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && r.right > 0 && r.left < gap && r.right <= gap + 5;
+        });
+        var wide = gap >= 168 && !busy;
+        nav.classList.toggle('is-wide', wide);
+        nav.style.setProperty('--nvd-floatw', Math.min(200, Math.floor(gap) - 12) + 'px');
+        if (wide) { toggle(false); }
+    }
+    var chosen = null;
+    function mark() {
+        var current = null, best = -Infinity, limit = window.innerHeight * 0.4;
+        links.forEach(function(a) {
+            var target = document.getElementById(a.getAttribute('href').slice(1));
+            var top = target ? target.getBoundingClientRect().top : Infinity;
+            // Two cards can sit side by side: the one that was chosen wins.
+            if (top <= limit && (top > best + 2 || (a === chosen && top > best - 2))) { best = top; current = a; }
+        });
+        links.forEach(function(a) {
+            if (a === (current || links[0])) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+        });
+    }
+    links.forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            var target = document.getElementById(a.getAttribute('href').slice(1));
+            if (!target) { return; }
+            e.preventDefault();
+            toggle(false);
+            chosen = a;
+            target.setAttribute('tabindex', '-1');
+            target.focus({preventScroll: true});
+            target.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'start'});
+        });
+    });
+    btn.addEventListener('click', function() { toggle(!nav.classList.contains('is-open')); });
+    document.addEventListener('click', function(e) { if (!nav.contains(e.target)) { toggle(false); } });
+    nav.addEventListener('keydown', function(e) { if (e.key === 'Escape') { toggle(false); btn.focus(); } });
+    var waiting = false;
+    document.addEventListener('scroll', function() {
+        if (waiting) { return; }
+        waiting = true;
+        window.requestAnimationFrame(function() { waiting = false; place(); mark(); });
+    }, {passive: true, capture: true});
+    if (window.ResizeObserver) { new ResizeObserver(place).observe(box); }
+    window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    // Themes that open a side panel move the page without changing its width.
+    document.addEventListener('transitionend', function(e) { if (!nav.contains(e.target) && !box.contains(e.target)) { place(); } });
+    [400, 1500].forEach(function(ms) { window.setTimeout(place, ms); });
+    place();
+    mark();
+})();
+{{/js}}

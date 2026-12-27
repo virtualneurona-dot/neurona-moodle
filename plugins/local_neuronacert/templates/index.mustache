@@ -1,0 +1,140 @@
+{{!
+    @template local_neuronacert/index
+}}
+<div class="nvd nvc" style="{{style}}">
+    {{#credittop}}{{> local_neuronadash/credit}}{{/credittop}}
+    <p class="nvd__back"><a href="{{backurl}}">‹ {{#str}}backtodashboard, local_neuronadash{{/str}}</a></p>
+    <header class="nvd__hero nvd__hero--user"><div>
+        <p class="nvd__hero-kicker">{{sitename}}</p>
+        <h2 class="nvd__hero-title">{{#str}}certificates, local_neuronacert{{/str}}</h2>
+        <p class="nvd__hero-date nvd__hero-date--plain">{{#str}}certificates_sub, local_neuronacert{{/str}}</p>
+    </div></header>
+    <nav class="nvd__tabs" aria-label="{{#str}}certificates, local_neuronacert{{/str}}">{{#tabs}}<a href="{{url}}" class="{{#active}}is-active{{/active}}" {{#active}}aria-current="page"{{/active}}>{{name}}</a>{{/tabs}}</nav>
+    {{#haserror}}<div class="nvd__alert" role="alert">{{error}}</div>{{/haserror}}
+
+    {{#needscourse}}
+    <form method="get" action="{{action}}" class="nvd__filters nvd__filters--bar">
+        <input type="hidden" name="tab" value="{{tab}}">
+        <label><span>{{#str}}course{{/str}}</span><select name="course" onchange="this.form.submit()">{{#courseoptions}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/courseoptions}}</select></label>
+        <noscript><button type="submit" class="nvd__btn">{{#str}}go{{/str}}</button></noscript>
+    </form>
+    {{^hascourse}}<p class="nvd__empty">{{#str}}pickcourse, local_neuronacert{{/str}}</p>{{/hascourse}}
+    {{/needscourse}}
+
+    {{#hascourse}}
+    {{#isissue}}
+    <article class="nvd__card">
+        <header class="nvd__card-head"><h4>{{#str}}tab_issue, local_neuronacert{{/str}} <span class="nvd__badge">{{total}}</span></h4></header>
+        {{^configured}}<div class="nvd__notice">{{#str}}notconfigured, local_neuronacert{{/str}} <a href="{{courseurl}}">{{#str}}tab_course, local_neuronacert{{/str}} ›</a></div>{{/configured}}
+        {{#configured}}<p class="nvd__muted nvc__auto">{{autotext}} <a href="{{courseurl}}">{{#str}}change, local_neuronacert{{/str}}</a></p>
+        {{#auto}}{{#completionmissing}}<div class="nvd__notice nvc__warn">{{#str}}completionmissing, local_neuronacert{{/str}} <a href="{{completionurl}}">{{#str}}setcompletion, local_neuronacert{{/str}} ›</a></div>{{/completionmissing}}{{/auto}}{{/configured}}
+        {{#hasrows}}
+        <form method="post" action="{{action}}" id="nvc-issue"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}">
+            <div class="nvd__bulk">
+                <strong>{{#str}}withselected, local_neuronacert{{/str}}</strong>
+                <label class="nvc__hours">{{#str}}hours, local_neuronacert{{/str}} <input type="number" name="hours" value="{{hours}}" min="1" max="99999"></label>
+                <button type="submit" name="act" value="issue" class="nvd__btn">{{#str}}doissue, local_neuronacert{{/str}}</button>
+                <button type="submit" name="act" value="zip" class="nvd__btn nvd__btn--ghost">{{#str}}dozip, local_neuronacert{{/str}}</button>
+            </div>
+            <div class="nvd__table-wrap"><table class="nvd__table">
+                <thead><tr><th scope="col" class="nvd__chk"><input type="checkbox" aria-label="{{#str}}selectall{{/str}}" onclick="document.querySelectorAll('#nvc-issue input[name=&quot;users[]&quot;]').forEach(function(c){c.checked=this.checked}.bind(this))"></th>
+                    <th scope="col">{{#str}}student, local_neuronacert{{/str}}</th><th scope="col">{{#str}}completed, local_neuronacert{{/str}}</th><th scope="col">{{#str}}grade, local_neuronacert{{/str}}</th><th scope="col">{{#str}}certificates, local_neuronacert{{/str}}</th></tr></thead>
+                <tbody>{{#rows}}<tr>
+                    <td class="nvd__chk"><input type="checkbox" name="users[]" value="{{id}}" aria-label="{{fullname}}"></td>
+                    <td><span class="nvd__strong">{{fullname}}</span>{{^noid}}<span class="nvd__sub">{{idnumber}}</span>{{/noid}}{{#noid}}<a href="{{editurl}}" class="nvd__pill nvd__pill--bad">{{#str}}need_id, local_neuronacert{{/str}}</a>{{/noid}}</td>
+                    <td>{{#completed}}{{completeddate}}{{/completed}}{{^completed}}—{{/completed}}</td>
+                    <td>{{grade}}</td>
+                    <td>{{#certs}}<div class="nvc__cert{{#revoked}} is-revoked{{/revoked}}"><a href="{{url}}" target="_blank">{{kind}} · {{hours}} h</a>
+                        <span class="nvd__sub">{{code}} · {{date}}{{#auto}} · {{#str}}automatic, local_neuronacert{{/str}}{{/auto}}</span>
+                        {{^revoked}}<button type="submit" form="nvc-status" name="revoke" value="{{id}}" class="nvd__chip-btn" onclick="return confirm('{{#str}}confirmrevoke, local_neuronacert{{/str}}')">{{#str}}dorevoke, local_neuronacert{{/str}}</button>{{/revoked}}
+                        {{#revoked}}<span class="nvd__pill nvd__pill--bad">{{#str}}revoked, local_neuronacert{{/str}}</span> <button type="submit" form="nvc-status" name="restore" value="{{id}}" class="nvd__chip-btn nvd__chip-btn--ok">{{#str}}dorestore, local_neuronacert{{/str}}</button>{{/revoked}}</div>{{/certs}}
+                        {{^hascerts}}{{#met}}<span class="nvd__pill nvd__pill--ok">{{#str}}ready, local_neuronacert{{/str}}</span>{{/met}}{{^met}}<span class="nvd__muted">{{reason}}</span>{{/met}}{{/hascerts}}</td>
+                </tr>{{/rows}}</tbody></table></div>
+        </form>
+        <form method="post" action="{{action}}" id="nvc-status" onsubmit="var b=event.submitter;this.act.value=b.name;this.id.value=b.value;" hidden><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}"><input type="hidden" name="act"><input type="hidden" name="id"></form>
+        <div class="nvd__paging">{{{paging}}}</div>
+        {{/hasrows}}
+        {{^hasrows}}<p class="nvd__empty">{{#str}}nostudents, local_neuronacert{{/str}}</p>{{/hasrows}}
+    </article>
+    {{/isissue}}
+
+    {{#isofficial}}
+    <article class="nvd__card">
+        <header class="nvd__card-head"><h4>{{#str}}upload, local_neuronacert{{/str}}</h4></header>
+        <p class="nvd__muted">{{#str}}upload_hint, local_neuronacert{{/str}}</p>
+        <form method="post" action="{{action}}" enctype="multipart/form-data" class="nvd__form nvc__upload"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}">
+            <input type="hidden" name="act" value="upload">
+            <input type="file" name="pdfs[]" accept=".pdf,.zip" multiple required aria-label="{{#str}}upload, local_neuronacert{{/str}}">
+            <button type="submit" class="nvd__btn">{{#str}}doupload, local_neuronacert{{/str}}</button>
+        </form>
+    </article>
+    {{#hasrows}}
+    <article class="nvd__card">
+        <header class="nvd__card-head"><h4>{{#str}}review, local_neuronacert{{/str}} <span class="nvd__badge">{{total}}</span></h4><span class="nvd__muted">{{#str}}review_hint, local_neuronacert{{/str}}</span></header>
+        <form method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}">
+            <input type="hidden" name="act" value="confirm">
+            <div class="nvd__table-wrap"><table class="nvd__table nvc__review">
+                <thead><tr><th scope="col">{{#str}}file, local_neuronacert{{/str}}</th><th scope="col">{{#str}}student, local_neuronacert{{/str}}</th><th scope="col">{{#str}}number, local_neuronacert{{/str}}</th><th scope="col">{{#str}}hours, local_neuronacert{{/str}}</th><th scope="col"><span class="nvd__sr">{{#str}}discard, local_neuronacert{{/str}}</span></th></tr></thead>
+                <tbody>{{#rows}}<tr>
+                    <td><a href="{{url}}" target="_blank">{{filename}}</a><span class="nvd__sub">{{holder}}{{#cedula}} · {{cedula}}{{/cedula}}</span></td>
+                    <td><select name="student[{{id}}]" aria-label="{{#str}}student, local_neuronacert{{/str}}">{{#students}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/students}}</select>
+                        <span class="nvd__pill {{#byid}}nvd__pill--ok{{/byid}}{{^byid}}{{#matched}}nvd__pill--warn{{/matched}}{{^matched}}nvd__pill--bad{{/matched}}{{/byid}}">{{matchtext}}</span></td>
+                    <td><input type="text" name="number[{{id}}]" value="{{number}}" maxlength="100" aria-label="{{#str}}number, local_neuronacert{{/str}}"></td>
+                    <td><input type="number" name="hours[{{id}}]" value="{{hours}}" min="0" aria-label="{{#str}}hours, local_neuronacert{{/str}}" class="nvc__num"></td>
+                    <td><button type="submit" form="nvc-discard" name="id" value="{{id}}" class="nvd__chip-btn">{{#str}}discard, local_neuronacert{{/str}}</button></td>
+                </tr>{{/rows}}</tbody></table></div>
+            <p class="nvc__foot"><button type="submit" class="nvd__btn">{{#str}}doconfirm, local_neuronacert{{/str}}</button></p>
+        </form>
+        <form method="post" action="{{action}}" id="nvc-discard" hidden><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}"><input type="hidden" name="act" value="discard"></form>
+    </article>
+    {{/hasrows}}
+    {{/isofficial}}
+
+    {{#iscourse}}
+    <article class="nvd__card">
+        <header class="nvd__card-head"><h4>{{#str}}tab_course, local_neuronacert{{/str}}</h4></header>
+        <form method="post" action="{{action}}" class="nvd__form"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}">
+            <input type="hidden" name="act" value="savecourse">
+            <div class="nvd__formgrid">
+                <label><span>{{#str}}template, local_neuronacert{{/str}}</span><select name="tplid">{{#templates}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/templates}}</select></label>
+                <label><span>{{#str}}hours, local_neuronacert{{/str}}</span><input type="number" name="hours" value="{{v.hours}}" min="1" max="99999" placeholder="{{#str}}hours_ph, local_neuronacert{{/str}} {{v.defaulthours}}"></label>
+                <label class="nvd__wide"><span>{{#str}}certname, local_neuronacert{{/str}} <em>({{#str}}optional, local_neuronadash{{/str}})</em></span><input type="text" name="certname" value="{{v.certname}}" maxlength="255" placeholder="{{coursename}}"></label>
+                <label><span>{{#str}}modality, local_neuronacert{{/str}}</span><input type="text" name="modality" value="{{v.modality}}" maxlength="100"></label>
+                <label><span>{{#str}}city, local_neuronacert{{/str}}</span><input type="text" name="city" value="{{v.city}}" maxlength="100"></label>
+                <label><span>{{#str}}approach, local_neuronacert{{/str}} <em>({{#str}}optional, local_neuronadash{{/str}})</em></span><input type="text" name="approach" value="{{v.approach}}" maxlength="150"></label>
+                <label><span>{{#str}}datemode, local_neuronacert{{/str}}</span><select name="datemode"><option value="student">{{#str}}datemode_student, local_neuronacert{{/str}}</option><option value="course" {{#bycourse}}selected{{/bycourse}}>{{#str}}datemode_course, local_neuronacert{{/str}}</option></select></label>
+                <label><span>{{#str}}startdate, local_neuronacert{{/str}}</span><input type="date" name="startdate" value="{{v.startdate}}"></label>
+                <label><span>{{#str}}enddate, local_neuronacert{{/str}}</span><input type="date" name="enddate" value="{{v.enddate}}"></label>
+            </div>
+            <h5 class="nvd__subhead">{{#str}}automatic_title, local_neuronacert{{/str}}</h5>
+            {{#completionmissing}}<div class="nvd__notice nvc__warn">{{#str}}completionmissing, local_neuronacert{{/str}} <a href="{{completionurl}}">{{#str}}setcompletion, local_neuronacert{{/str}} ›</a></div>{{/completionmissing}}
+            <div class="nvd__checks"><label><input type="checkbox" name="auto" value="1" {{#auto}}checked{{/auto}}> {{#str}}auto, local_neuronacert{{/str}}</label></div>
+            <div class="nvd__formgrid"><label><span>{{#str}}mingrade, local_neuronacert{{/str}}</span><input type="text" inputmode="decimal" name="mingrade" value="{{v.mingrade}}"></label></div>
+            <div class="nvd__checks"><label><input type="checkbox" name="inclusive" value="1" {{#inclusive}}checked{{/inclusive}}> {{#str}}inclusive, local_neuronacert{{/str}}</label></div>
+            <button type="submit" class="nvd__btn">{{#str}}savechanges{{/str}}</button>
+        </form>
+    </article>
+    {{/iscourse}}
+    {{/hascourse}}
+
+    {{#istemplates}}
+    <article class="nvd__card">
+        <header class="nvd__card-head"><h4>{{#str}}tab_templates, local_neuronacert{{/str}}</h4><span class="nvd__muted">{{#str}}templates_hint, local_neuronacert{{/str}}</span></header>
+        {{#hasrows}}<div class="nvd__table-wrap"><table class="nvd__table">
+            <thead><tr><th scope="col">{{#str}}name, local_neuronacert{{/str}}</th><th scope="col">{{#str}}orientation, local_neuronacert{{/str}}</th><th scope="col">{{#str}}hours, local_neuronacert{{/str}}</th><th scope="col">{{#str}}img_background, local_neuronacert{{/str}}</th><th scope="col">{{#str}}usedin, local_neuronacert{{/str}}</th><th scope="col"><span class="nvd__sr">{{#str}}actions, local_neuronacert{{/str}}</span></th></tr></thead>
+            <tbody>{{#rows}}<tr><td><a href="{{editurl}}" class="nvd__strong">{{name}}</a></td><td>{{orientation}}</td><td>{{hours}}</td><td>{{#background}}{{#str}}ownbg, local_neuronacert{{/str}}{{/background}}{{^background}}{{#str}}basebg, local_neuronacert{{/str}}{{/background}}</td><td>{{used}}</td>
+                <td><span class="nvd__actions-cell"><a class="nvd__btn nvd__btn--ghost" href="{{editurl}}">{{#str}}edit, local_neuronacert{{/str}}</a><a class="nvd__btn nvd__btn--ghost" href="{{previewurl}}" target="_blank">{{#str}}preview, local_neuronacert{{/str}}</a>
+                <button type="submit" form="nvc-copy" name="id" value="{{id}}" class="nvd__chip-btn nvd__chip-btn--ok">{{#str}}copy, local_neuronacert{{/str}}</button>{{^used}}<button type="submit" form="nvc-del" name="id" value="{{id}}" class="nvd__chip-btn" onclick="return confirm('{{#str}}confirmdelete, local_neuronacert{{/str}}')">{{#str}}delete, local_neuronacert{{/str}}</button>{{/used}}</span></td></tr>{{/rows}}</tbody>
+        </table></div>{{/hasrows}}
+        <form method="post" action="{{action}}" id="nvc-copy" hidden><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}"><input type="hidden" name="act" value="copytemplate"></form>
+        <form method="post" action="{{action}}" id="nvc-del" hidden><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}"><input type="hidden" name="act" value="deletetemplate"></form>
+        <h5 class="nvd__subhead">{{#str}}tpl_new, local_neuronacert{{/str}}</h5>
+        <form method="post" action="{{action}}" class="nvd__form"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="tab" value="{{tab}}"><input type="hidden" name="course" value="{{courseid}}"><input type="hidden" name="act" value="newtemplate">
+            <div class="nvd__formgrid"><label><span>{{#str}}name, local_neuronacert{{/str}}</span><input type="text" name="name" required maxlength="250"></label>
+            <label><span>{{#str}}orientation, local_neuronacert{{/str}}</span><select name="orientation"><option value="P">{{#str}}portrait, local_neuronacert{{/str}}</option><option value="L">{{#str}}landscape, local_neuronacert{{/str}}</option></select></label></div>
+            <button type="submit" class="nvd__btn">{{#str}}create, local_neuronacert{{/str}}</button>
+        </form>
+    </article>
+    {{/istemplates}}
+    {{#creditbottom}}{{> local_neuronadash/credit}}{{/creditbottom}}
+</div>

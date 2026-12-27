@@ -1,0 +1,224 @@
+{{!
+    @template local_neuronadash/manage
+
+    Management page: create users, enrol / suspend, duplicate courses.
+}}
+<div class="nvd nvd--manage" style="{{style}}">
+    {{#credittop}}{{> local_neuronadash/credit}}{{/credittop}}
+    <p class="nvd__back"><a href="{{backurl}}">‹ {{#str}}backtodashboard, local_neuronadash{{/str}}</a></p>
+    <header class="nvd__hero nvd__hero--user">
+        <div>
+            <p class="nvd__hero-kicker">{{sitename}}</p>
+            <h2 class="nvd__hero-title" role="heading" aria-level="1">{{#str}}manage, local_neuronadash{{/str}}</h2>
+            <p class="nvd__hero-date nvd__hero-date--plain">{{#str}}manage_sub, local_neuronadash{{/str}}</p>
+        </div>
+    </header>
+
+    <nav class="nvd__tabs" aria-label="{{#str}}manage, local_neuronadash{{/str}}">
+        {{#tabs}}<a href="{{url}}" class="{{#active}}is-active{{/active}}" {{#active}}aria-current="page"{{/active}}>{{name}}</a>{{/tabs}}{{#extratabs}}<a href="{{url}}">{{name}}</a>{{/extratabs}}
+    </nav>
+
+    {{#haserror}}<div class="nvd__alert" role="alert">{{error}}</div>{{/haserror}}
+
+    {{#create}}
+    <article class="nvd__card">
+        <header class="nvd__card-head"><h4>{{#str}}tab_create, local_neuronadash{{/str}}</h4></header>
+        <form method="post" action="{{action}}" class="nvd__form">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="act" value="createuser">
+            <input type="hidden" name="tab" value="create">
+            <div class="nvd__formgrid">
+                <label><span>{{#str}}firstname{{/str}}</span><input type="text" name="firstname" value="{{v.firstname}}" required autocomplete="off"></label>
+                <label><span>{{#str}}lastname{{/str}}</span><input type="text" name="lastname" value="{{v.lastname}}" required autocomplete="off"></label>
+                <label><span>{{#str}}email{{/str}}</span><input type="email" name="email" value="{{v.email}}" required autocomplete="off"></label>
+                <label><span>{{#str}}username{{/str}} <em>({{#str}}optional, local_neuronadash{{/str}})</em></span>
+                    <input type="text" name="username" value="{{v.username}}" autocomplete="off" placeholder="{{#str}}username_ph, local_neuronadash{{/str}}"></label>
+                <label><span>{{#str}}password{{/str}} <em>({{#str}}optional, local_neuronadash{{/str}})</em></span>
+                    <input type="text" name="password" value="{{v.password}}" autocomplete="off" placeholder="{{#str}}password_ph, local_neuronadash{{/str}}"></label>
+                <label><span>{{#str}}doctype, local_neuronadash{{/str}}</span>
+                    <select name="doctype"><option value="cedula">{{#str}}doctype_cedula, local_neuronadash{{/str}}</option><option value="other" {{#docother}}selected{{/docother}}>{{#str}}doctype_other, local_neuronadash{{/str}}</option></select></label>
+                <label><span>{{#str}}docnumber, local_neuronadash{{/str}} <em>({{#str}}optional, local_neuronadash{{/str}})</em></span>
+                    <input type="text" name="idnumber" value="{{v.idnumber}}" autocomplete="off" maxlength="25" placeholder="{{#str}}docnumber_ph, local_neuronadash{{/str}}"></label>
+                <label><span>{{#str}}enrolincourse, local_neuronadash{{/str}}</span>
+                    <select name="courseid">{{#createcourses}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/createcourses}}</select></label>
+                <label><span>{{#str}}role{{/str}}</span>
+                    <select name="roleid">{{#createroles}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/createroles}}</select></label>
+            </div>
+            <div class="nvd__checks">
+                <label><input type="checkbox" name="forcechange" value="1" {{#forcechange}}checked{{/forcechange}}> {{#str}}forcechange, local_neuronadash{{/str}}</label>
+                <label><input type="checkbox" name="sendmail" value="1" {{#sendmail}}checked{{/sendmail}}> {{#str}}sendmail, local_neuronadash{{/str}}</label>
+            </div>
+            <p class="nvd__muted">{{#str}}create_hint, local_neuronadash{{/str}}</p>
+            <button type="submit" class="nvd__btn">{{#str}}createuser, local_neuronadash{{/str}}</button>
+        </form>
+    </article>
+    {{/create}}
+
+    {{#enrol}}
+    <article class="nvd__card">
+        <form method="get" action="{{action}}" class="nvd__filters nvd__filters--bar">
+            <input type="hidden" name="tab" value="enrol">
+            <label><span>{{#str}}search{{/str}}</span><input type="search" name="q" value="{{q}}" placeholder="{{#str}}searchuser_ph, local_neuronadash{{/str}}"></label>
+            <label><span>{{#str}}enrolledin, local_neuronadash{{/str}}</span>
+                <select name="fcourse" onchange="this.form.submit()">{{#filtercourses}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/filtercourses}}</select></label>
+            <button type="submit" class="nvd__btn nvd__btn--ghost">{{#str}}search{{/str}}</button>
+        </form>
+
+            {{#hasusers}}
+            <div class="nvd__table-wrap">
+                <table class="nvd__table nvd__table--manage">
+                    <thead><tr>
+                        <th scope="col" class="nvd__usercol">{{#str}}col_user, local_neuronadash{{/str}} <span class="nvd__badge">{{total}}</span></th>
+                        <th scope="col">{{#str}}enrolments, local_neuronadash{{/str}}</th>
+                        <th scope="col" class="nvd__enrolcol">{{#str}}enrolbtn, local_neuronadash{{/str}}</th>
+                    </tr></thead>
+                    <tbody>
+                    {{#users}}
+                    <tr>
+                        <td>
+                            <div class="nvd__usercell">
+                                <span class="nvd__initials">{{initials}}</span>
+                                <span class="nvd__who"><span class="nvd__strong">{{fullname}}</span>{{#suspended}} <span class="nvd__pill nvd__pill--bad">{{#str}}suspended{{/str}}</span>{{/suspended}}
+                                <span class="nvd__muted">{{email}} · {{username}}</span>
+                                {{^noid}}<span class="nvd__muted">{{#str}}idnumber, local_neuronadash{{/str}}: {{idnumber}}</span>{{/noid}}{{#noid}}{{#editurl}}<a class="nvd__pill nvd__pill--warn" href="{{editurl}}">{{#str}}noidnumber, local_neuronadash{{/str}}</a>{{/editurl}}{{^editurl}}<span class="nvd__pill nvd__pill--warn">{{#str}}noidnumber, local_neuronadash{{/str}}</span>{{/editurl}}{{/noid}}</span>
+                            </div>
+                        </td>
+                        <td>
+                            {{^hasenrols}}<span class="nvd__muted">{{#str}}noenrolments, local_neuronadash{{/str}}</span>{{/hasenrols}}
+                            <ul class="nvd__chips">
+                            {{#enrols}}
+                                <li class="nvd__chip nvd__chip--{{state}} {{#isfilter}}is-filter{{/isfilter}}" title="{{title}}">
+                                    <span class="nvd__chip-name">{{name}}</span>
+                                    <span class="nvd__chip-state">{{statelabel}}</span>
+                                    {{#cansuspend}}<button type="submit" form="nvd-status-form" name="suspend" value="{{ueid}}" class="nvd__chip-btn" onclick="return confirm('{{#str}}confirmsuspend, local_neuronadash{{/str}}')">{{#str}}dosuspend, local_neuronadash{{/str}}</button>{{/cansuspend}}
+                                    {{#canreactivate}}<button type="submit" form="nvd-status-form" name="reactivate" value="{{ueid}}" class="nvd__chip-btn nvd__chip-btn--ok">{{#str}}doreactivate, local_neuronadash{{/str}}</button>{{/canreactivate}}
+                                </li>
+                            {{/enrols}}
+                            </ul>
+                        </td>
+                        <td class="nvd__enrolcol">
+                            <button type="button" class="nvd__enroltoggle" data-user="{{id}}" data-active="{{activecourses}}" aria-expanded="false" aria-controls="nvd-enrol-form">
+                                <span>{{#str}}choosecourses, local_neuronadash{{/str}}<span class="nvd__sronly">: {{fullname}}</span></span><span class="nvd__chev" aria-hidden="true"></span>
+                            </button>
+                        </td>
+                    </tr>
+                    {{/users}}
+                    </tbody>
+                </table>
+            </div>
+            {{/hasusers}}
+            {{^hasusers}}<p class="nvd__empty">{{#str}}nousersfound, local_neuronadash{{/str}}</p>{{/hasusers}}
+        {{! One form for the whole list: the script moves it under the user that was opened. }}
+        <form method="post" action="{{action}}" id="nvd-enrol-form" class="nvd__enrolform" hidden>
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="act" value="enroluser">
+            <input type="hidden" name="tab" value="enrol">
+            <input type="hidden" name="q" value="{{q}}">
+            <input type="hidden" name="fcourse" value="{{fcourse}}">
+            <input type="hidden" name="page" value="{{page}}">
+            <input type="hidden" name="userid" value="">
+            <input type="search" class="nvd__enrolsearch" placeholder="{{#str}}searchcourse, local_neuronadash{{/str}}" aria-label="{{#str}}searchcourse, local_neuronadash{{/str}}" autocomplete="off">
+            <div class="nvd__enrollist" role="group" aria-label="{{#str}}choosecourses, local_neuronadash{{/str}}" tabindex="0">
+                {{#targetcourses}}<label><input type="checkbox" name="courses[]" value="{{id}}"><span>{{name}}<em hidden>{{#str}}alreadyenrolled, local_neuronadash{{/str}}</em></span></label>
+                {{/targetcourses}}
+                <p class="nvd__muted" data-role="none" hidden>{{#str}}nocoursesfound, local_neuronadash{{/str}}</p>
+            </div>
+            <button type="submit" class="nvd__btn" disabled>{{#str}}enrolbtn, local_neuronadash{{/str}}</button>
+        </form>
+        <form method="post" action="{{action}}" id="nvd-status-form">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="act" value="status">
+            <input type="hidden" name="tab" value="enrol">
+            <input type="hidden" name="q" value="{{q}}">
+            <input type="hidden" name="fcourse" value="{{fcourse}}">
+            <input type="hidden" name="page" value="{{page}}">
+        </form>
+        <div class="nvd__paging">{{{paging}}}</div>
+    </article>
+    {{/enrol}}
+
+    {{#duplicate}}
+    <article class="nvd__card">
+        <header class="nvd__card-head"><h4>{{#str}}tab_duplicate, local_neuronadash{{/str}}</h4></header>
+        <form method="post" action="{{action}}" class="nvd__form" onsubmit="var b=this.querySelector('button[type=submit]');b.disabled=true;b.textContent='{{#str}}duplicating, local_neuronadash{{/str}}';">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="act" value="duplicate">
+            <input type="hidden" name="tab" value="duplicate">
+            <div class="nvd__formgrid">
+                <label class="nvd__wide"><span>{{#str}}coursetocopy, local_neuronadash{{/str}}</span>
+                    <select name="sourceid" required>{{#dupcourses}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/dupcourses}}</select></label>
+                <label><span>{{#str}}newfullname, local_neuronadash{{/str}}</span><input type="text" name="fullname" value="{{d.fullname}}" required></label>
+                <label><span>{{#str}}newshortname, local_neuronadash{{/str}}</span><input type="text" name="shortname" value="{{d.shortname}}" required></label>
+                <label class="nvd__wide"><span>{{#str}}category{{/str}}</span>
+                    <select name="categoryid">{{#dupcategories}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/dupcategories}}</select></label>
+            </div>
+            <div class="nvd__checks">
+                <label><input type="checkbox" name="visible" value="1" {{#dupvisible}}checked{{/dupvisible}}> {{#str}}visibleafter, local_neuronadash{{/str}}</label>
+            </div>
+            <p class="nvd__muted">{{#str}}duplicate_hint, local_neuronadash{{/str}}</p>
+            <button type="submit" class="nvd__btn">{{#str}}duplicatebtn, local_neuronadash{{/str}}</button>
+        </form>
+    </article>
+    {{/duplicate}}
+    {{#creditbottom}}{{> local_neuronadash/credit}}{{/creditbottom}}
+</div>
+{{#enrol}}{{#js}}
+(function() {
+    var form = document.getElementById('nvd-enrol-form');
+    if (!form) { return; }
+    var search = form.querySelector('input[type=search]');
+    var none = form.querySelector('[data-role=none]');
+    var submit = form.querySelector('button[type=submit]');
+    var labels = Array.prototype.slice.call(form.querySelectorAll('.nvd__enrollist label'));
+    var toggles = document.querySelectorAll('.nvd__enroltoggle');
+    function plain(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    function filter() {
+        var q = plain(search.value.trim()), found = 0;
+        labels.forEach(function(l) {
+            l.hidden = plain(l.textContent).indexOf(q) === -1;
+            found += l.hidden ? 0 : 1;
+        });
+        none.hidden = found > 0;
+    }
+    function count() { submit.disabled = !form.querySelector('input[type=checkbox]:checked'); }
+    function close() {
+        form.hidden = true;
+        toggles.forEach(function(t) { t.setAttribute('aria-expanded', 'false'); });
+    }
+    function open(t) {
+        close();
+        var active = t.getAttribute('data-active').split(',');
+        form.elements.userid.value = t.getAttribute('data-user');
+        search.value = '';
+        labels.forEach(function(l) {
+            var box = l.querySelector('input'), on = active.indexOf(box.value) !== -1;
+            box.checked = false;
+            box.disabled = on;
+            l.classList.toggle('is-off', on);
+            l.querySelector('em').hidden = !on;
+        });
+        filter();
+        count();
+        t.parentNode.appendChild(form);
+        form.hidden = false;
+        t.setAttribute('aria-expanded', 'true');
+        form.querySelector('.nvd__enrollist').scrollTop = 0;
+    }
+    toggles.forEach(function(t) {
+        t.addEventListener('click', function() {
+            if (t.getAttribute('aria-expanded') === 'true') { close(); } else { open(t); }
+        });
+    });
+    search.addEventListener('input', filter);
+    search.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); } });
+    form.addEventListener('change', count);
+    form.addEventListener('submit', function() { submit.disabled = true; });
+    form.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            var t = form.parentNode.querySelector('.nvd__enroltoggle');
+            close();
+            t.focus();
+        }
+    });
+})();
+{{/js}}{{/enrol}}

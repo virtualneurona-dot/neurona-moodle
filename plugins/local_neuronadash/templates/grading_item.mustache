@@ -1,0 +1,13 @@
+{{!
+    @template local_neuronadash/grading_item
+
+    One assignment waiting to be graded.
+}}
+<li class="nvd__task">
+    <span class="nvd__count">{{pending}}</span>
+    <span class="nvd__task-body">
+        <span class="nvd__strong">{{name}}</span>
+        <span class="nvd__sub">{{course}}{{#hasdue}} · {{#str}}due, local_neuronadash, {{due}}{{/str}}{{/hasdue}} · {{#str}}lastsubmission, local_neuronadash, {{newest}}{{/str}}</span>
+    </span>
+    <a class="nvd__btn" href="{{url}}">{{#str}}grade, local_neuronadash{{/str}}</a>
+</li>

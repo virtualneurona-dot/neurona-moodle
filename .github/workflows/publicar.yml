@@ -1,0 +1,24 @@
+name: 1. Publicar en prueba
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**', 'herramientas/publicar.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: canales
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar que el PHP no tenga errores
+        run: find plugins herramientas -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Empaquetar lo nuevo
+        run: python3 herramientas/publicar.py prueba
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add canales paquetes
+          git diff --cached --quiet || (git commit -m "Publicado en prueba" && git push)

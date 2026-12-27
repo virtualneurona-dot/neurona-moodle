@@ -1,0 +1,46 @@
+{{!
+    @template local_neuronacert/template
+}}
+<div class="nvd nvc" style="{{style}}">
+    {{#credittop}}{{> local_neuronadash/credit}}{{/credittop}}
+    <p class="nvd__back"><a href="{{backurl}}">‹ {{#str}}tab_templates, local_neuronacert{{/str}}</a></p>
+    {{#haserror}}<div class="nvd__alert" role="alert">{{error}}</div>{{/haserror}}
+    <form method="post" action="{{action}}" enctype="multipart/form-data" id="nvc-form" class="nvd__form">
+        <input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="layout" id="nvc-layout" value="{}">
+        <article class="nvd__card">
+            <div class="nvd__formgrid">
+                <label><span>{{#str}}name, local_neuronacert{{/str}}</span><input type="text" name="name" value="{{name}}" maxlength="250" required></label>
+                <label><span>{{#str}}defaulthours, local_neuronacert{{/str}}</span><input type="number" name="hours" value="{{hours}}" min="1" max="99999" required></label>
+                <label><span>{{#str}}font, local_neuronacert{{/str}}</span><select name="font">{{#fonts}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/fonts}}</select></label>
+                <label><span>{{#str}}color, local_neuronacert{{/str}}</span><span class="nvc__color"><input type="color" name="color" value="{{color}}" oninput="this.form.owncolor.checked=true"><span><input type="checkbox" name="owncolor" value="1" {{#owncolor}}checked{{/owncolor}}> {{#str}}owncolor, local_neuronacert{{/str}}</span></span></label>
+            </div>
+            <div class="nvc__images">{{#images}}<div class="nvc__image"><span class="nvd__strong">{{label}}</span><span class="nvd__sub">{{hint}}</span>
+                {{#has}}<img src="{{url}}" alt="">{{/has}}<input type="file" name="{{area}}" accept="image/png,image/jpeg" aria-label="{{label}}">
+                {{#has}}<label class="nvc__del"><input type="checkbox" name="del_{{area}}" value="1"> {{#str}}remove, local_neuronacert{{/str}}</label>{{/has}}</div>{{/images}}</div>
+        </article>
+        <article class="nvd__card" id="nvc-editor" data-editor="{{editor}}" data-sample="{{sample}}" data-new="{{#str}}newtext, local_neuronacert{{/str}}" data-full="{{#str}}slotsfull, local_neuronacert{{/str}}">
+            <header class="nvd__card-head"><h4>{{#str}}design, local_neuronacert{{/str}}</h4><span class="nvd__muted">{{#str}}design_hint, local_neuronacert{{/str}}</span></header>
+            <div class="nvc__edit">
+                <div class="nvc__pagewrap nvc__pagewrap--{{orientation}}"><div class="nvc__page" style="aspect-ratio: {{pw}} / {{ph}}"></div><p class="nvc__bar"><button type="button" id="nvc-undo" class="nvd__btn nvd__btn--ghost" disabled>{{#str}}undo, local_neuronacert{{/str}}</button><span id="nvc-status" class="nvd__muted" role="status"></span></p></div>
+                <div class="nvc__side">
+                    <p class="nvc__tip">{{#str}}dragtip, local_neuronacert{{/str}}</p><div class="nvc__list" id="nvc-list"></div>
+                    <div id="nvc-props" class="nvc__props">
+                        <strong id="nvc-label"></strong>
+                        <label class="nvc__inline"><input type="checkbox" id="p-on"> {{#str}}show, local_neuronacert{{/str}}</label>
+                        <label class="nvc__txt"><span>{{#str}}text, local_neuronacert{{/str}}</span><textarea id="p-text" rows="5"></textarea></label>
+                        <div class="nvc__txt nvc__vars" role="group" aria-label="{{#str}}variables, local_neuronacert{{/str}}">{{#vars}}<button type="button" data-var="{{v}}">{{v}}</button>{{/vars}}</div>
+                        <div class="nvc__nums">
+                            <label><span>X (mm)</span><input type="number" step="0.5" id="p-x"></label><label><span>Y (mm)</span><input type="number" step="0.5" id="p-y"></label>
+                            <label><span>{{#str}}width, local_neuronacert{{/str}} (mm)</span><input type="number" step="0.5" id="p-w"></label><label class="nvc__txt"><span>{{#str}}size, local_neuronacert{{/str}}</span><input type="number" step="0.5" id="p-size"></label>
+                            <label><span>{{#str}}align, local_neuronacert{{/str}}</span><select id="p-align"><option value="L">{{#str}}align_l, local_neuronacert{{/str}}</option><option value="C">{{#str}}align_c, local_neuronacert{{/str}}</option><option value="R">{{#str}}align_r, local_neuronacert{{/str}}</option><option value="J">{{#str}}align_j, local_neuronacert{{/str}}</option></select></label>
+                            <label class="nvc__inline nvc__txt"><input type="checkbox" id="p-bold"> {{#str}}bold, local_neuronacert{{/str}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="nvc__foot"><button type="submit" name="reset" value="1" class="nvd__btn nvd__btn--ghost" onclick="return confirm('{{#str}}confirmreset, local_neuronacert{{/str}}')">{{#str}}reset, local_neuronacert{{/str}}</button>
+            <a class="nvd__btn nvd__btn--ghost" href="{{previewurl}}" target="_blank">{{#str}}previewsaved, local_neuronacert{{/str}}</a><button type="submit" class="nvd__btn">{{#str}}savechanges{{/str}}</button></p>
+        </article>
+    </form>
+    {{#creditbottom}}{{> local_neuronadash/credit}}{{/creditbottom}}
+</div>

@@ -1,0 +1,109 @@
+{{!
+    @template local_neuronadash/activity
+
+    Detailed activity of one user.
+}}
+<div class="nvd nvd--activity" style="{{style}}">
+    {{#credittop}}{{> local_neuronadash/credit}}{{/credittop}}
+    <p class="nvd__back"><a href="{{backurl}}">‹ {{#str}}backtodashboard, local_neuronadash{{/str}}</a></p>
+    <header class="nvd__hero nvd__hero--user">
+        <div class="nvd__userhead">
+            <img src="{{picture}}" alt="" class="nvd__bigavatar">
+            <div>
+                <p class="nvd__hero-kicker">{{#str}}studentactivity, local_neuronadash{{/str}}</p>
+                <h2 class="nvd__hero-title" role="heading" aria-level="1">{{fullname}}</h2>
+                <p class="nvd__hero-date nvd__hero-date--plain">{{#hasid}}{{#str}}idnumber, local_neuronadash{{/str}}: {{idnumber}} · {{/hasid}}{{#hasemail}}{{email}} · {{/hasemail}}{{#str}}lastaccessplatform, local_neuronadash, {{lastaccess}}{{/str}}</p>
+            </div>
+        </div>
+        <a class="nvd__heroBtn" href="{{profileurl}}">{{#str}}viewprofile{{/str}}</a>
+    </header>
+
+    <form class="nvd__filters nvd__filters--bar" method="get" action="{{formurl}}">
+        <input type="hidden" name="userid" value="{{userid}}">
+        <label><span>{{#str}}course{{/str}}</span>
+            <select name="course" onchange="this.form.submit()">{{#courseoptions}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/courseoptions}}</select>
+        </label>
+        <label><span>{{#str}}period, local_neuronadash{{/str}}</span>
+            <select name="period" onchange="this.form.submit()">{{#periods}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/periods}}</select>
+        </label>
+        <noscript><button type="submit" class="nvd__btn">{{#str}}go{{/str}}</button></noscript>
+    </form>
+    <div class="nvd__download">{{{download}}}</div>
+
+    <div class="nvd__minikpis nvd__minikpis--5">
+        {{#kpis}}<div><span class="nvd__strong">{{value}}</span><span class="nvd__sub">{{label}}</span></div>{{/kpis}}
+    </div>
+
+    <div class="nvd__grid nvd__grid--act">
+        <article class="nvd__card">
+            <header class="nvd__card-head"><h4>{{#str}}percourse, local_neuronadash{{/str}}</h4></header>
+            {{#hascourses}}
+            <div class="nvd__table-wrap">
+                <table class="nvd__table">
+                    <thead><tr>
+                        <th scope="col">{{#str}}course{{/str}}</th>
+                        <th scope="col">{{#str}}kpi_actions, local_neuronadash{{/str}}</th>
+                        <th scope="col">{{#str}}col_modules, local_neuronadash{{/str}}</th>
+                        <th scope="col">{{#str}}kpi_submissions, local_neuronadash{{/str}}</th>
+                        <th scope="col">{{#str}}kpi_time, local_neuronadash{{/str}}</th>
+                        <th scope="col">{{#str}}col_last, local_neuronadash{{/str}}</th>
+                    </tr></thead>
+                    <tbody>
+                    {{#courses}}
+                    <tr>
+                        <td><a href="{{filterurl}}" class="nvd__strong">{{name}}</a></td>
+                        <td>{{actions}}</td><td>{{modules}}</td><td>{{submissions}}</td><td>{{time}}</td><td>{{last}}</td>
+                    </tr>
+                    {{/courses}}
+                    </tbody>
+                </table>
+            </div>
+            {{/hascourses}}
+            {{^hascourses}}<p class="nvd__empty">{{#str}}nocourseactivity, local_neuronadash{{/str}}</p>{{/hascourses}}
+            <p class="nvd__legend">
+                <span><span class="nvd__cat nvd__cat--view"></span>{{#str}}cat_view, local_neuronadash{{/str}}</span>
+                <span><span class="nvd__cat nvd__cat--submit"></span>{{#str}}cat_submit, local_neuronadash{{/str}}</span>
+                <span><span class="nvd__cat nvd__cat--quiz"></span>{{#str}}cat_quiz, local_neuronadash{{/str}}</span>
+                <span><span class="nvd__cat nvd__cat--forum"></span>{{#str}}cat_forum, local_neuronadash{{/str}}</span>
+                <span><span class="nvd__cat nvd__cat--done"></span>{{#str}}cat_done, local_neuronadash{{/str}}</span>
+                <span><span class="nvd__cat nvd__cat--login"></span>{{#str}}cat_login, local_neuronadash{{/str}}</span>
+            </p>
+        </article>
+
+        <article class="nvd__card">
+            <header class="nvd__card-head">
+                <h4>{{#str}}timeline, local_neuronadash{{/str}} <span class="nvd__badge">{{count}}</span></h4>
+                <span class="nvd__muted">{{#str}}timeline_hint, local_neuronadash{{/str}}</span>
+            </header>
+            {{#hasdays}}
+            {{#days}}
+            <section class="nvd__day-group">
+                <h5 class="nvd__dayhead"><span>{{label}}</span><span class="nvd__badge">{{count}}</span></h5>
+                <ol class="nvd__timeline">
+                    {{#items}}
+                    <li class="nvd__tl nvd__tl--{{category}}">
+                        <span class="nvd__tl-time">{{time}}</span>
+                        <span class="nvd__tl-dot" aria-hidden="true"></span>
+                        <span class="nvd__tl-body">
+                            <span class="nvd__tl-text"><strong>{{verb}}</strong>{{#hasactivity}} {{#type}}<span class="nvd__tl-type">{{type}}</span> {{/type}}«{{activity}}»{{/hasactivity}}</span>
+                            <span class="nvd__sub">{{#hascourse}}{{course}} · {{/hascourse}}<span class="nvd__ip">{{ip}}</span>{{#haslocation}} · 📍 {{location}}{{/haslocation}}</span>
+                        </span>
+                    </li>
+                    {{/items}}
+                </ol>
+            </section>
+            {{/days}}
+            {{#haspaging}}
+            <nav class="nvd__paging">
+                {{#hasprev}}<a class="nvd__btn nvd__btn--ghost" href="{{prevurl}}">‹ {{#str}}newer, local_neuronadash{{/str}}</a>{{/hasprev}}
+                <span class="nvd__muted">{{pagelabel}}</span>
+                {{#hasnext}}<a class="nvd__btn nvd__btn--ghost" href="{{nexturl}}">{{#str}}older, local_neuronadash{{/str}} ›</a>{{/hasnext}}
+            </nav>
+            {{/haspaging}}
+            {{/hasdays}}
+            {{^hasdays}}<p class="nvd__empty">{{#str}}noactivity, local_neuronadash{{/str}}</p>{{/hasdays}}
+            {{#dbipcredit}}<p class="nvd__credit">{{#str}}geodb_creditprefix, local_neuronadash{{/str}} <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a></p>{{/dbipcredit}}
+        </article>
+    </div>
+    {{#creditbottom}}{{> local_neuronadash/credit}}{{/creditbottom}}
+</div>

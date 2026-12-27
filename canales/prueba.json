@@ -1,0 +1,33 @@
+{
+  "actualizado": "2026-12-27T03:41:07Z",
+  "plugins": {
+    "block_neuronadash": {
+      "version": 2026122701,
+      "release": "1.2.0",
+      "requiere": 2024100700,
+      "dependencias": {
+        "local_neuronadash": 2026122701
+      },
+      "archivo": "paquetes/block_neuronadash-2026122701.zip",
+      "sha256": "ebba6df81094a6cefc0f7d4358f423d5fe86038953f4c2698b0ecdd54875c1a9"
+    },
+    "local_neuronacert": {
+      "version": 2026122700,
+      "release": "0.2.1",
+      "requiere": 2024100700,
+      "dependencias": {
+        "local_neuronadash": 2026122701
+      },
+      "archivo": "paquetes/local_neuronacert-2026122700.zip",
+      "sha256": "9c33d09ba9b0eeb25c4fd06a0f47b2554b11d1f8ccc335f7fc6ea4e95fde288b"
+    },
+    "local_neuronadash": {
+      "version": 2026122702,
+      "release": "1.2.1",
+      "requiere": 2024100700,
+      "dependencias": {},
+      "archivo": "paquetes/local_neuronadash-2026122702.zip",
+      "sha256": "e5a98ebbd84d03f02e68e2f3ca1b6f977cc84d9da44770fa42e4d0383b2c87b3"
+    }
+  }
+}

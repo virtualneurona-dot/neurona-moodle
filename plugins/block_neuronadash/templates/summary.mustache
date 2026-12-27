@@ -1,0 +1,79 @@
+{{!
+    @template block_neuronadash/summary
+
+    Summary of the Neurona dashboard.
+}}
+<div class="nvdb" style="{{style}}">
+    {{#site}}
+    <section class="nvdb__sec">
+        <h5 class="nvdb__h">{{#str}}platform, block_neuronadash{{/str}}</h5>
+        <div class="nvdb__stats">
+            <div class="nvdb__stat nvdb__tone--live">
+                <span class="nvdb__value">{{online}}</span>
+                <span class="nvdb__label"><span class="nvdb__livedot" aria-hidden="true"></span>{{#str}}online, block_neuronadash{{/str}}</span>
+            </div>
+            <div class="nvdb__stat nvdb__tone--sky">
+                <span class="nvdb__value">{{logins}}{{#hastrend}} <small class="nvdb__trend {{#trendup}}is-up{{/trendup}}{{^trendup}}is-down{{/trendup}}" title="{{#str}}vsyesterday, block_neuronadash{{/str}}">{{#trendup}}▲{{/trendup}}{{^trendup}}▼{{/trendup}} {{trend}}</small>{{/hastrend}}</span>
+                <span class="nvdb__label">{{#str}}loginstoday, block_neuronadash{{/str}}</span>
+            </div>
+            <div class="nvdb__stat {{#hasfailed}}nvdb__tone--coral{{/hasfailed}}{{^hasfailed}}nvdb__tone--mint{{/hasfailed}}">
+                <span class="nvdb__value">{{failed}}</span>
+                <span class="nvdb__label">{{#str}}failedtoday, block_neuronadash{{/str}}</span>
+            </div>
+            <div class="nvdb__stat nvdb__tone--violet">
+                <span class="nvdb__value">{{newusers}}</span>
+                <span class="nvdb__label">{{#str}}newusers, block_neuronadash{{/str}}</span>
+            </div>
+        </div>
+        {{#hasavatars}}
+        <div class="nvdb__avatars" aria-label="{{#str}}online, block_neuronadash{{/str}}">
+            {{#avatars}}<img src="{{picture}}" alt="{{fullname}}" title="{{fullname}}" loading="lazy">{{/avatars}}
+        </div>
+        {{/hasavatars}}
+        <div class="nvdb__sparkbox">
+            <span class="nvdb__label">{{#str}}last7, block_neuronadash, {{sparktotal}}{{/str}}</span>
+            {{{spark}}}
+        </div>
+        {{#haslast}}
+        <ul class="nvdb__list">
+            {{#last}}
+            <li><img src="{{picture}}" alt="" class="nvdb__mini" loading="lazy">
+                <span class="nvdb__who"><a href="{{url}}">{{fullname}}</a><span class="nvdb__sub">{{ago}}{{#haslocation}} · 📍 {{location}}{{/haslocation}}</span></span></li>
+            {{/last}}
+        </ul>
+        {{/haslast}}
+    </section>
+    {{/site}}
+
+    {{#teach}}
+    <section class="nvdb__sec">
+        <h5 class="nvdb__h">{{#str}}teaching, block_neuronadash, {{courses}}{{/str}}</h5>
+        <div class="nvdb__stats nvdb__stats--3">
+            <div class="nvdb__stat {{#haspending}}nvdb__tone--sun{{/haspending}}{{^haspending}}nvdb__tone--mint{{/haspending}}">
+                <span class="nvdb__value">{{pending}}</span><span class="nvdb__label">{{#str}}tograde, block_neuronadash{{/str}}</span>
+            </div>
+            {{#attendance}}
+            <div class="nvdb__stat {{#hasuntaken}}nvdb__tone--coral{{/hasuntaken}}{{^hasuntaken}}nvdb__tone--mint{{/hasuntaken}}">
+                <span class="nvdb__value">{{untaken}}</span><span class="nvdb__label">{{#str}}untaken, block_neuronadash{{/str}}</span>
+            </div>
+            {{/attendance}}
+            <div class="nvdb__stat {{#hasinactive}}nvdb__tone--sun{{/hasinactive}}{{^hasinactive}}nvdb__tone--mint{{/hasinactive}}">
+                <span class="nvdb__value">{{inactive}}</span><span class="nvdb__label">{{#str}}inactive, block_neuronadash{{/str}}</span>
+            </div>
+        </div>
+        {{#hastasks}}
+        <ul class="nvdb__list">
+            {{#tasks}}<li><span class="nvdb__count">{{pending}}</span><span class="nvdb__who"><a href="{{url}}">{{name}}</a><span class="nvdb__sub">{{course}}</span></span></li>{{/tasks}}
+        </ul>
+        {{/hastasks}}
+        {{#hasuntaken}}<a class="nvdb__alert" href="{{takeurl}}">{{#str}}takenow, block_neuronadash{{/str}} →</a>{{/hasuntaken}}
+        <div class="nvdb__next">
+            {{#hasnextsession}}{{#nextsession}}<div><span class="nvdb__sub">{{#str}}nextsession, block_neuronadash{{/str}}</span><span class="nvdb__strong">{{course}} · {{when}}</span></div>{{/nextsession}}{{/hasnextsession}}
+            {{#hasevent}}{{#event}}<div><span class="nvdb__sub">{{#str}}nextevent, block_neuronadash{{/str}}</span><span class="nvdb__strong">{{name}} · {{when}}</span></div>{{/event}}{{/hasevent}}
+        </div>
+    </section>
+    {{/teach}}
+
+    {{#dbipcredit}}<p class="nvdb__credit">{{#str}}geodb_creditprefix, local_neuronadash{{/str}} <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a></p>{{/dbipcredit}}
+    <a class="nvdb__btn" href="{{url}}">{{#str}}open, block_neuronadash{{/str}}<span aria-hidden="true"> →</span></a>
+</div>

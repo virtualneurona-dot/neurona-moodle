@@ -1,0 +1,11 @@
+{{!
+    @template local_neuronacert/verify
+}}
+<div class="nvd nvc" style="{{style}}">
+    {{#credittop}}{{> local_neuronadash/credit}}{{/credittop}}
+    <h2 class="nvc__vtitle">{{#str}}verify, local_neuronacert{{/str}}</h2>
+    {{#asked}}{{#valid}}<div class="nvc__state nvc__state--ok" role="status">{{#str}}v_valid, local_neuronacert{{/str}}</div>{{/valid}}{{#revoked}}<div class="nvc__state nvc__state--bad" role="status">{{#str}}v_revoked, local_neuronacert{{/str}}</div>{{/revoked}}{{^found}}<div class="nvc__state nvc__state--bad" role="status">{{#str}}v_notfound, local_neuronacert{{/str}}</div>{{/found}}{{/asked}}
+    {{#found}}<dl class="nvc__data">{{#rows}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/rows}}</dl>{{/found}}
+    <form method="get" action="{{action}}" class="nvd__form nvc__upload"><label><span>{{#str}}code, local_neuronacert{{/str}}</span><input type="text" name="code" value="{{code}}" required maxlength="20" autocomplete="off"></label><button type="submit" class="nvd__btn">{{#str}}doverify, local_neuronacert{{/str}}</button></form>
+    {{#creditbottom}}{{> local_neuronadash/credit}}{{/creditbottom}}
+</div>

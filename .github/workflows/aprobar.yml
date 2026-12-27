@@ -1,0 +1,19 @@
+name: 2. Aprobar para clientes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: canales
+jobs:
+  aprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasar de prueba a estable
+        run: python3 herramientas/publicar.py aprobar
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add canales
+          git diff --cached --quiet || (git commit -m "Aprobado para clientes" && git push)
