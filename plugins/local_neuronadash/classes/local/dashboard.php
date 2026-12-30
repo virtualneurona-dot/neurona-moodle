@@ -304,7 +304,7 @@ class dashboard {
         return $out;
     }
 
-    protected static function picture(\stdClass $user, int $size = 64): string {
+    public static function picture(\stdClass $user, int $size = 64): string {
         global $PAGE;
         $pic = new \user_picture($user);
         $pic->size = $size;
@@ -543,6 +543,7 @@ class dashboard {
                 'name' => format_string($c->fullname, true, ['context' => \context_course::instance($c->id)]),
                 'shortname' => format_string($c->shortname),
                 'url' => (new \moodle_url('/course/view.php', ['id' => $c->id]))->out(false),
+                'sheeturl' => (new \moodle_url('/local/neuronadash/course.php', ['id' => $c->id]))->out(false),
                 'participantsurl' => (new \moodle_url('/user/index.php', ['id' => $c->id]))->out(false),
                 'students' => $students,
                 'start' => (int) $c->startdate,

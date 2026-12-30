@@ -1,0 +1,115 @@
+{{!
+    @template local_neuronadash/course
+
+    Course sheet: activities done and missing, by student or by activity.
+}}
+<div class="nvd nvd--sheet" style="{{style}}">
+    {{#credittop}}{{> local_neuronadash/credit}}{{/credittop}}
+    <p class="nvd__back"><a href="{{backurl}}">‹ {{#str}}backtodashboard, local_neuronadash{{/str}}</a></p>
+    <header class="nvd__hero">
+        <div>
+            <p class="nvd__hero-kicker">{{#str}}coursesheet, local_neuronadash{{/str}}</p>
+            <h2 class="nvd__hero-title" role="heading" aria-level="1">{{#hascourse}}{{{coursename}}}{{/hascourse}}{{^hascourse}}{{#str}}coursesheet, local_neuronadash{{/str}}{{/hascourse}}</h2>
+        </div>
+        {{#hascourse}}<a class="nvd__heroBtn" href="{{courseurl}}">{{#str}}gotocourse, local_neuronadash{{/str}}</a>{{/hascourse}}
+    </header>
+    {{^hascourse}}<p class="nvd__empty">{{#str}}nocourses, local_neuronadash{{/str}}</p>{{/hascourse}}
+    {{#hascourse}}
+    <form class="nvd__filters nvd__filters--bar" method="get" action="{{formurl}}">
+        <input type="hidden" name="view" value="{{view}}">
+        <label><span>{{#str}}course{{/str}}</span>
+            <select name="id" onchange="this.form.submit()">{{#courseoptions}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{{name}}}</option>{{/courseoptions}}</select>
+        </label>
+        <noscript><button type="submit" class="nvd__btn">{{#str}}go{{/str}}</button></noscript>
+    </form>
+    <div class="nvd__minikpis nvd__minikpis--5">
+        {{#kpis}}<div><span class="nvd__strong">{{value}}</span><span class="nvd__sub">{{label}}</span></div>{{/kpis}}
+    </div>
+    {{#noactivities}}<article class="nvd__card"><p class="nvd__empty">{{#str}}progress_noactivities, local_neuronadash{{/str}}</p></article>{{/noactivities}}
+    {{#nostudents}}<article class="nvd__card"><p class="nvd__empty">{{#str}}nostudents, local_neuronadash{{/str}}</p></article>{{/nostudents}}
+    {{#hasdata}}
+    <nav class="nvd__tabs" aria-label="{{#str}}coursesheet, local_neuronadash{{/str}}">
+        {{#tabs}}<a href="{{url}}" class="{{#active}}is-active{{/active}}" {{#active}}aria-current="page"{{/active}}>{{name}}</a>{{/tabs}}
+    </nav>
+    <article class="nvd__card">
+        {{#viewstudents}}
+        <form class="nvd__filters" method="get" action="{{formurl}}">
+            <input type="hidden" name="id" value="{{courseid}}">
+            <label><span>{{#str}}student, local_neuronadash{{/str}}</span><input type="search" name="q" value="{{q}}" placeholder="{{#str}}progress_search, local_neuronadash{{/str}}"></label>
+            <label><span>{{#str}}progress_show, local_neuronadash{{/str}}</span>
+                <select name="show" onchange="this.form.submit()">{{#shows}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/shows}}</select>
+            </label>
+            <button type="submit" class="nvd__btn">{{#str}}search{{/str}}</button>
+        </form>
+        {{#hasrows}}
+        <div class="nvd__sheet">
+            {{#rows}}
+            <details class="nvd__sheetrow">
+                <summary>
+                    <span class="nvd__usercell"><img src="{{picture}}" alt="" class="nvd__mini" loading="lazy"><span class="nvd__who"><span class="nvd__strong">{{fullname}}</span><span class="nvd__sub">{{#str}}progress_lastaccess, local_neuronadash, {{lastaccess}}{{/str}}</span></span></span>
+                    <span class="nvd__sheetbar"><span class="nvd__sheetnum"><b>{{percent}}%</b> <span class="nvd__sub">{{#str}}progress_fraction, local_neuronadash, {{fraction}}{{/str}}</span></span><span class="nvd__bar" aria-hidden="true"><span style="width: {{percent}}%"></span></span></span>
+                    <span class="nvd__pills">
+                        {{#complete}}<span class="nvd__pill nvd__pill--ok">{{#str}}progress_iscomplete, local_neuronadash{{/str}}</span>{{/complete}}
+                        {{#late}}<span class="nvd__pill nvd__pill--bad">{{#str}}progress_nlate, local_neuronadash, {{late}}{{/str}}</span>{{/late}}
+                        {{#failed}}<span class="nvd__pill nvd__pill--bad">{{#str}}progress_nfailed, local_neuronadash, {{failed}}{{/str}}</span>{{/failed}}
+                        {{#pending}}<span class="nvd__pill nvd__pill--warn">{{#str}}progress_npending, local_neuronadash, {{pending}}{{/str}}</span>{{/pending}}
+                        {{#sent}}<span class="nvd__pill nvd__pill--off">{{#str}}progress_nsent, local_neuronadash, {{sent}}{{/str}}</span>{{/sent}}
+                    </span>
+                </summary>
+                <div class="nvd__sheetbody">
+                    <div>
+                        <h5 class="nvd__subhead">{{#str}}progress_todo, local_neuronadash{{/str}} ({{todocount}})</h5>
+                        {{#hastodo}}<ul class="nvd__acts">{{#todo}}<li><span class="nvd__state nvd__state--{{state}}" aria-hidden="true"></span><span>{{#hasurl}}<a href="{{url}}">{{{name}}}</a>{{/hasurl}}{{^hasurl}}{{{name}}}{{/hasurl}}<span class="nvd__sub">{{type}} · {{label}}{{#due}} · {{due}}{{/due}}</span></span></li>{{/todo}}</ul>{{/hastodo}}
+                        {{^hastodo}}<p class="nvd__sub">{{#str}}progress_nothing, local_neuronadash{{/str}}</p>{{/hastodo}}
+                    </div>
+                    <div>
+                        <h5 class="nvd__subhead">{{#str}}progress_finished, local_neuronadash{{/str}} ({{done}})</h5>
+                        {{#hasfinished}}<ul class="nvd__acts">{{#finished}}<li><span class="nvd__state nvd__state--done" aria-hidden="true"></span><span>{{#hasurl}}<a href="{{url}}">{{{name}}}</a>{{/hasurl}}{{^hasurl}}{{{name}}}{{/hasurl}}<span class="nvd__sub">{{type}}</span></span></li>{{/finished}}</ul>{{/hasfinished}}
+                        {{^hasfinished}}<p class="nvd__sub">{{#str}}progress_none, local_neuronadash{{/str}}</p>{{/hasfinished}}
+                    </div>
+                    <p class="nvd__sheetlink"><a href="{{activityurl}}">{{#str}}progress_viewactivity, local_neuronadash{{/str}} ›</a></p>
+                </div>
+            </details>
+            {{/rows}}
+        </div>
+        {{#haspaging}}
+        <nav class="nvd__paging">
+            {{#hasprev}}<a class="nvd__btn nvd__btn--ghost" href="{{prevurl}}">‹ {{#str}}previous{{/str}}</a>{{/hasprev}}
+            <span class="nvd__muted">{{pagelabel}}</span>
+            {{#hasnext}}<a class="nvd__btn nvd__btn--ghost" href="{{nexturl}}">{{#str}}next{{/str}} ›</a>{{/hasnext}}
+        </nav>
+        {{/haspaging}}
+        {{/hasrows}}
+        {{^hasrows}}<p class="nvd__empty">{{#str}}progress_noresults, local_neuronadash{{/str}}</p>{{/hasrows}}
+        {{/viewstudents}}
+        {{^viewstudents}}
+        <div class="nvd__sheet">
+            {{#activities}}
+            <details class="nvd__sheetrow">
+                <summary>
+                    <span class="nvd__who"><span class="nvd__strong">{{{name}}}</span><span class="nvd__sub">{{type}} · {{{section}}}</span></span>
+                    <span class="nvd__sheetbar"><span class="nvd__sheetnum"><b>{{percent}}%</b> <span class="nvd__sub">{{#str}}progress_studentsdone, local_neuronadash, {{fraction}}{{/str}}</span></span><span class="nvd__bar" aria-hidden="true"><span style="width: {{percent}}%"></span></span></span>
+                    <span class="nvd__pills">
+                        {{#late}}<span class="nvd__pill nvd__pill--bad">{{#str}}progress_nlate, local_neuronadash, {{late}}{{/str}}</span>{{/late}}
+                        {{#failed}}<span class="nvd__pill nvd__pill--bad">{{#str}}progress_nfailed, local_neuronadash, {{failed}}{{/str}}</span>{{/failed}}
+                        {{#pending}}<span class="nvd__pill nvd__pill--warn">{{#str}}progress_npending, local_neuronadash, {{pending}}{{/str}}</span>{{/pending}}
+                        {{#sent}}<span class="nvd__pill nvd__pill--off">{{#str}}progress_nsent, local_neuronadash, {{sent}}{{/str}}</span>{{/sent}}
+                    </span>
+                </summary>
+                <div class="nvd__sheetbody nvd__sheetbody--one">
+                    <h5 class="nvd__subhead">{{#str}}progress_whomissing, local_neuronadash{{/str}} ({{whocount}})</h5>
+                    {{#haswho}}<ul class="nvd__acts nvd__acts--cols">{{#who}}<li><span class="nvd__state nvd__state--{{state}}" aria-hidden="true"></span><span><a href="{{url}}">{{fullname}}</a><span class="nvd__sub">{{label}}</span></span></li>{{/who}}</ul>{{/haswho}}
+                    {{^haswho}}<p class="nvd__sub">{{#str}}progress_nobody, local_neuronadash{{/str}}</p>{{/haswho}}
+                    {{#hasurl}}<p class="nvd__sheetlink"><a href="{{url}}">{{#str}}progress_openactivity, local_neuronadash{{/str}} ›</a></p>{{/hasurl}}
+                </div>
+            </details>
+            {{/activities}}
+        </div>
+        {{/viewstudents}}
+        {{#untrackednote}}<p class="nvd__sheetnote">{{untrackednote}}</p>{{/untrackednote}}
+    </article>
+    <div class="nvd__download">{{{download}}}</div>
+    {{/hasdata}}
+    {{/hascourse}}
+    {{#creditbottom}}{{> local_neuronadash/credit}}{{/creditbottom}}
+</div>

@@ -12,6 +12,7 @@
             <p class="nvd__hero-date">{{today}}</p>
         </div></div>
         {{#hastabs}}<nav class="nvd__jump" aria-label="{{#str}}pages, local_neuronadash{{/str}}">
+            <a href="{{sheetsurl}}">{{#str}}coursesheets, local_neuronadash{{/str}}</a>
             {{#canmanage}}<a href="{{manageurl}}" class="nvd__jump-manage">{{#str}}manage, local_neuronadash{{/str}}</a>{{/canmanage}}
             {{#certificates}}<a href="{{url}}">{{name}}</a>{{/certificates}}
         </nav>{{/hastabs}}
@@ -37,7 +38,7 @@
         <div class="nvd__courses" id="nvd-courses">
             {{#courses}}
             <article class="nvd__course{{#hidden}} is-hidden{{/hidden}}">
-                <a class="nvd__course-name" href="{{url}}">{{name}}</a>
+                <a class="nvd__course-name" href="{{url}}">{{{name}}}</a>
                 <span class="nvd__sub">{{shortname}}{{#hidden}} · {{#str}}hiddenfromstudents{{/str}}{{/hidden}}</span>
                 <dl class="nvd__course-stats">
                     <div><dt>{{#str}}students, local_neuronadash{{/str}}</dt><dd><a href="{{participantsurl}}">{{students}}</a></dd></div>
@@ -49,6 +50,7 @@
                 {{#hasuntaken}}<span class="nvd__pill nvd__pill--bad">{{#str}}untakencount, local_neuronadash, {{untaken}}{{/str}}</span>{{/hasuntaken}}
                 {{#hasinactive}}<a class="nvd__pill nvd__pill--warn" href="{{participantsurl}}">{{#str}}inactivecount, local_neuronadash, {{inactive}}{{/str}}</a>{{/hasinactive}}
                 </span>
+                <a class="nvd__course-sheet" href="{{sheeturl}}">{{#str}}viewsheet, local_neuronadash{{/str}} ›</a>
             </article>
             {{/courses}}
         </div>
@@ -154,7 +156,7 @@
                 </header>
                 <form class="nvd__filters" method="get" action="{{formurl}}#nvd-dedication">
                     <label><span>{{#str}}course{{/str}}</span>
-                        <select name="course" onchange="this.form.submit()">{{#courseoptions}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/courseoptions}}</select>
+                        <select name="course" onchange="this.form.submit()">{{#courseoptions}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{{name}}}</option>{{/courseoptions}}</select>
                     </label>
                     <label><span>{{#str}}period, local_neuronadash{{/str}}</span>
                         <select name="period" onchange="this.form.submit()">{{#periods}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/periods}}</select>

@@ -76,6 +76,7 @@ $context = [
     'cansite' => $dash->cansite,
     'canmanage' => brand::enabled('enablemanage') && has_capability('local/neuronadash:manage', $context),
     'manageurl' => (new moodle_url('/local/neuronadash/manage.php'))->out(false),
+    'sheetsurl' => (new moodle_url('/local/neuronadash/course.php'))->out(false),
     'certificates' => dashboard::certificates_link(),
     'isteacher' => !empty($dash->courses),
     'site' => $dash->cansite ? $dash->site(max(0, $apage), $who !== 'a', $aperiod, $acourse) : null,
@@ -84,7 +85,7 @@ $context = [
     'refreshseconds' => 60,
     'showdedication' => brand::enabled('enablededication'),
 ] + brand::context();
-$context['hastabs'] = $context['canmanage'] || $context['certificates'];
+$context['hastabs'] = true;
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_neuronadash/dashboard', $context);
