@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T18:36:01Z",
+  "actualizado": "2026-12-30T01:54:23Z",
   "plugins": {
     "block_neuronadash": {
       "version": 2026122701,
@@ -12,22 +12,22 @@
       "sha256": "ebba6df81094a6cefc0f7d4358f423d5fe86038953f4c2698b0ecdd54875c1a9"
     },
     "local_neuronacert": {
-      "version": 2026122700,
-      "release": "0.2.1",
+      "version": 2026122900,
+      "release": "0.2.2",
       "requiere": 2024100700,
       "dependencias": {
         "local_neuronadash": 2026122701
       },
-      "archivo": "paquetes/local_neuronacert-2026122700.zip",
-      "sha256": "9c33d09ba9b0eeb25c4fd06a0f47b2554b11d1f8ccc335f7fc6ea4e95fde288b"
+      "archivo": "paquetes/local_neuronacert-2026122900.zip",
+      "sha256": "9f786fbe897b920ac847daae0c6a537e4a3afde1b667ab9805c3d93993d7f825"
     },
     "local_neuronadash": {
-      "version": 2026122704,
-      "release": "1.2.3",
+      "version": 2026122900,
+      "release": "1.3.0",
       "requiere": 2024100700,
       "dependencias": {},
-      "archivo": "paquetes/local_neuronadash-2026122704.zip",
-      "sha256": "1c2b0b4b8dc809de5c971beb3f60a64357ae4d5595cd0de6102f4eb2ebc7253a"
+      "archivo": "paquetes/local_neuronadash-2026122900.zip",
+      "sha256": "66b0b14f2c5ca5100b781d2361e208c7aaebf60a87d985a404d4d456907b99da"
     }
   }
 }
