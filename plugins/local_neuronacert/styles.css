@@ -69,3 +69,6 @@
 .nvc__tip { margin: 0 0 10px; font-size: .86rem; color: var(--nvd-muted); }
 .nvc__bar { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; }
 .nvc__bar button:disabled { opacity: .5; }
+
+/* Some themes paint the labels of the login layout in a pale colour, meant for a dark background. */
+.nvd.nvc label, .nvd.nvc label > span { color: var(--nvd-mt, #5a6472) !important; }
